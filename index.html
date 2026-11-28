@@ -29,10 +29,6 @@
   --f-num:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
   --r:8px;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --ink:#8fb3e6;--ink-soft:#1c2a3d;--bg:#0f141b;--panel:#161d27;--side:#121821;--fg:#e6ebf2;--muted:#9aa6b6;--line:#263243;
-  --ok:#5fc58f;--ok-bg:#12291e;--warn:#e2b04f;--warn-bg:#2c2312;--bad:#f0837b;--bad-bg:#2e1716;--ai:#a99cf2;--ai-bg:#211d38;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}}
 :root[data-theme="dark"]{
   --ink:#8fb3e6;--ink-soft:#1c2a3d;--bg:#0f141b;--panel:#161d27;--side:#121821;--fg:#e6ebf2;--muted:#9aa6b6;--line:#263243;
   --ok:#5fc58f;--ok-bg:#12291e;--warn:#e2b04f;--warn-bg:#2c2312;--bad:#f0837b;--bad-bg:#2e1716;--ai:#a99cf2;--ai-bg:#211d38;
@@ -56,6 +52,8 @@ button{cursor:pointer}
 .logo{width:20px;height:20px;border-radius:5px;background:var(--ink);display:grid;place-items:center;color:var(--panel);font-size:11px;font-weight:700}
 .titlebar .company{padding:3px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
 .titlebar .sp{flex:1}
+.theme-btn{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg);font-size:12px}
+.theme-btn:hover{border-color:var(--ink)}
 .sync{display:flex;align-items:center;gap:6px}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
 .wc{display:flex;gap:6px}.wc span{width:11px;height:11px;border-radius:50%;background:var(--line)}
@@ -188,6 +186,7 @@ td.r,th.r{text-align:right}
     <span class="company">Lezzet Durağı Kafe · Kadıköy</span>
     <span class="sp"></span>
     <span class="sync"><span class="dot"></span> Eşitlendi · Mali müşavir: Selin Kaya SMMM</span>
+    <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false" title="Koyu / açık tema"><span id="themeIco">☾</span> <span id="themeTxt">Koyu mod</span></button>
     <span class="wc" aria-hidden="true"><span></span><span></span><span></span></span>
   </div>
   <div class="body" id="body">
@@ -213,6 +212,12 @@ td.r,th.r{text-align:right}
 <button class="btn ai ai-fab" id="fab" hidden>Asistan</button>
 <div class="toast" id="toast" hidden></div>
 
+<script>
+(function(){var r=document.documentElement,b=document.getElementById('themeBtn');
+function set(t){r.setAttribute('data-theme',t);var d=t==='dark';b.setAttribute('aria-pressed',d);document.getElementById('themeIco').textContent=d?'☀':'☾';document.getElementById('themeTxt').textContent=d?'Açık mod':'Koyu mod';try{localStorage.setItem('mizan-theme',t)}catch(e){}}
+var t='light';try{t=localStorage.getItem('mizan-theme')||'light'}catch(e){}
+set(t);b.addEventListener('click',function(){set(r.getAttribute('data-theme')==='dark'?'light':'dark')});})();
+</script>
 <script>
 (function(){
 const TL = n => new Intl.NumberFormat('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n) + ' ₺';
