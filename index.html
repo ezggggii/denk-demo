@@ -5,7 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mizan Program Demosu</title>
 <meta name="description" content="Mizan: AI destekli masaüstü muhasebe programının tıklanabilir demosu.">
-<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}.tg{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.tg small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.bulkbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--line)}
+.warnrow td{background:var(--warn-bg)}
+.qr{width:96px;height:96px;flex:none;border:1px solid var(--line);border-radius:6px;padding:4px;background:var(--panel);shape-rendering:crispEdges}
+.rgrp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.rlink{display:flex;justify-content:space-between;width:100%;border:0;background:none;padding:7px 0;border-bottom:1px solid var(--line);text-align:left;color:var(--fg)}
+.rlink span{color:var(--muted)}
+.rlink:hover{color:var(--ink)}
+.bell-n{background:var(--bad);color:#fff;border-radius:99px;font-size:10.5px;padding:0 5px;font-weight:600}
+</style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -186,6 +196,7 @@ td.r,th.r{text-align:right}
     <span class="company">Lezzet Durağı Kafe · Kadıköy</span>
     <span class="sp"></span>
     <span class="sync"><span class="dot"></span> Eşitlendi · Mali müşavir: Selin Kaya SMMM</span>
+    <button class="theme-btn" data-go="bildirimler" title="Bildirimler" aria-label="Bildirimler, 4 yeni"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg><span class="bell-n">4</span></button>
     <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false" title="Koyu / açık tema"><span id="themeIco">☾</span> <span id="themeTxt">Koyu mod</span></button>
     <span class="wc" aria-hidden="true"><span></span><span></span><span></span></span>
   </div>
@@ -254,6 +265,8 @@ let giderler = [
 ];
 let banka = [
   {tarih:'26.11.2026', aciklama:'EFT GELEN DENIZ OTEL AS FT148', tutar:20000, durum:'oneri', eslesme:'LDK2026000148 (kısmi ödeme)', guven:94},
+  {tarih:'26.11.2026', aciklama:'EFT GIDEN METRO TOPTAN FT118842 EFT UCRETI 8,50', tutar:-18408.50, durum:'eslesti', eslesme:'MTR2026118842 ödemesi · 8,50 ₺ masraf ayrı satıra ayrıldı', guven:98},
+  {tarih:'25.11.2026', aciklama:'VIRMAN GARANTI POS HESABINA', tutar:-5000, durum:'virman', eslesme:'Garanti POS hesabındaki karşı hareketle eşleşti', guven:99},
   {tarih:'25.11.2026', aciklama:'POS GÜN SONU 4521**', tutar:14870.40, durum:'eslesti', eslesme:'Günlük POS satışları', guven:99},
   {tarih:'24.11.2026', aciklama:'HAVALE AHMET YILMAZ', tutar:5000, durum:'eslesti', eslesme:'LDK2026000147', guven:99},
   {tarih:'23.11.2026', aciklama:'POS KOMISYON KESINTISI', tutar:-312.45, durum:'eslesti', eslesme:'Banka masrafı (POS komisyonu)', guven:97},
@@ -290,11 +303,12 @@ const menu = [
   ['grp','Genel'], ['ana','Ana Sayfa','home'],
   ['grp','İşlemler'], ['faturalar','Faturalar','fatura'], ['giderler','Giderler ve Fişler','gider'], ['cari','Cari Hesaplar','cari'], ['banka','Kasa ve Banka','banka','2'], ['stok','Stok','stok'],
   ['grp','Takip'], ['raporlar','Raporlar','rapor'], ['ebelge','e-Belgeler','ebelge'], ['musavir','Mali Müşavirim','musavir','1'], ['ayarlar','Ayarlar','ayar'],
+  ['grp','Mali müşavir'], ['panel','Müşavir Paneli','musavir'],
 ];
 let cur = 'ana', param = null;
 function drawMenu(){
   $('#side').innerHTML = menu.map(m => m[0]==='grp' ? `<div class="grp">${m[1]}</div>` :
-    `<button class="nav" data-go="${m[0]}" ${cur===m[0]||(cur==='fatura-yeni'&&m[0]==='faturalar')||(cur==='cari-detay'&&m[0]==='cari')?'aria-current="page"':''}><svg viewBox="0 0 24 24">${ic[m[2]]}</svg>${m[1]}${m[3]?`<span class="badge">${m[3]}</span>`:''}</button>`
+    `<button class="nav" data-go="${m[0]}" ${cur===m[0]||(cur==='fatura-yeni'&&m[0]==='faturalar')||(cur==='cari-detay'&&m[0]==='cari')||(cur==='hesap'&&m[0]==='raporlar')?'aria-current="page"':''}><svg viewBox="0 0 24 24">${ic[m[2]]}</svg>${m[1]}${m[3]?`<span class="badge">${m[3]}</span>`:''}</button>`
   ).join('') + `<div class="foot">Demo sürüm 0.1<br>Veriler: örnek işletme</div>`;
 }
 function go(v, p){ cur=v; param=p??null; try{ if(location.hash!=='#'+v) history.replaceState(null,'','#'+v);}catch(e){} drawMenu(); render(); $('#view').scrollTop=0; }
@@ -378,27 +392,89 @@ V['fatura-yeni'] = () => {
   </div>`;
 };
 
+/* ---------- ortak yardımcılar ---------- */
+const sekme = (v, list, aktif) => `<div class="tabs" role="tablist">${list.map(t=>`<button class="tab" role="tab" aria-selected="${t===aktif}" data-go="${v}" data-p="${t}">${t}</button>`).join('')}</div>`;
+const anahtar = (rows, pfx) => rows.map(([t,on,d],i)=>`<label class="tg" for="${pfx}${i}"><span>${t}${d?`<small>${d}</small>`:''}</span><input type="checkbox" id="${pfx}${i}" ${on?'checked':''}></label>`).join('');
+const qr = () => { let s=''; const seed=[0x7f41,0x5d5d,0x415d,0x7f41,0x0055,0x6b2a,0x3c99,0x52e6,0x7f00,0x41a5,0x5d3c,0x5d99,0x417e,0x7f24]; seed.forEach((r,y)=>{ for(let x=0;x<15;x++){ if((r>>x)&1) s+=`<rect x="${x}" y="${y}" width="1" height="1"/>`; } }); return `<svg class="qr" viewBox="-1 -1 17 16" aria-label="Telefondan yükleme için QR kod"><rect x="-1" y="-1" width="17" height="16" fill="var(--panel)"/><g fill="var(--fg)">${s}</g></svg>`; };
+
+let onaylar = [
+  {id:'o1', tur:'Fiş', kaynak:'WhatsApp', ted:'Shell Moda', ack:'Akaryakıt (şirket aracı)', kdv:'%20', tutar:1850, not:'Akaryakıt şablonu uygulandı: binek araç gider kısıtlaması kuralı', guv:96},
+  {id:'o2', tur:'Z raporu', kaynak:'QR ile telefon', ted:'Kendi yazar kasamız', ack:'27.11 günlük kasa satışı', kdv:'%1 · %10 · %20', tutar:18420.5, not:'KDV oranlarına göre 3 satıra ayrıldı', guv:98},
+  {id:'o3', tur:'e-Fatura (XML)', kaynak:'Gece otomatik çekim', ted:'Metro Toptan Ticaret', ack:'12 kalem mutfak malzemesi', kdv:'%1 · %20', tutar:7340, not:'Satırlar stok kartlarıyla eşleşti, onaylanınca stoğa girer', guv:97},
+  {id:'o4', tur:'Dekont', kaynak:'Belge e-postası', ted:'İş Bankası', ack:'Kasım kira ödemesi', kdv:'—', tutar:30000, not:'Kira gideriyle eşleşti, stopaj satırı kontrol edildi', guv:95},
+  {id:'o5', tur:'Fiş', kaynak:'Sürükle-bırak', ted:'Migros Tic. A.Ş.', ack:'Mutfak malzemesi', kdv:'%1 · %20', tutar:1269.5, not:'Mükerrer olabilir: aynı VKN ve fiş no 0047 zaten kayıtlı', guv:60, warn:true},
+];
+let copKutusu = [
+  {tarih:'27.11.2026', ne:'Fiş fotoğrafı (bulanık)', kim:'Mert Bey', neden:'Okunamadı, yenisi WhatsApp ile geldi'},
+  {tarih:'22.11.2026', ne:'Taslak satış faturası · Kuzey Catering', kim:'Ayşe (kasa)', neden:'Yanlış cari seçildi'},
+];
+
 let tarandi = false;
-V.giderler = () => `
-  <div class="head"><div><h1>Giderler ve Fişler</h1><div class="sub">Fişi, faturayı veya PDF'i bırak, asistan okusun ve kaydetsin</div></div><button class="btn" id="elle">+ Elle gider gir</button></div>
+V.giderler = () => { const s = param || 'Belge yükle'; const bekleyen = onaylar.length; return `
+  <div class="head"><div><h1>Giderler ve Fişler</h1><div class="sub">Fiş, fatura, Z raporu, dekont: bırak, asistan okusun, sen onayla</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="elle">+ Elle gider gir</button><button class="btn">Excel'e aktar</button></div></div>
+  ${sekme('giderler', ['Belge yükle','Onay bekleyen','İşlem durumu','Diğer belgeler','Şablonlar','Çöp kutusu'], s).replace('>Onay bekleyen<', `>Onay bekleyen <span class="pill p-ai">${bekleyen}</span><`)}
+  ${s==='Belge yükle' ? `
   <div class="grid two">
     <div class="card"><h2>Belge yükle</h2>
       <div class="drop" id="drop">
         <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg>
-        <div><b style="color:var(--fg)">Fiş, fatura veya ekstreyi buraya sürükle</b><br>JPG, PNG, PDF, XML · Telefondan WhatsApp ile de gönderebilirsin</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn pri sm" id="ornek">Örnek fişi yükle</button><label class="btn sm" for="dosya">Dosya seç</label><input type="file" id="dosya" hidden accept="image/*,.pdf,.xml"></div>
+        <div><b style="color:var(--fg)">Fiş, fatura, Z raporu, dekont veya ekstreyi buraya sürükle</b><br>JPG, PNG, PDF, XML, HTML, Excel · Belge türünü kendim tanır ve doğru yere ayırırım</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn pri sm" id="ornek">Örnek fişi yükle</button><label class="btn sm" for="dosya">Dosya seç</label><input type="file" id="dosya" hidden accept="image/*,.pdf,.xml,.html,.xls,.xlsx"></div>
       </div>
       <div id="scanbox" style="margin-top:14px"></div>
     </div>
-    <div class="card"><h2>Otomatik yakalama</h2>
-      <div class="sub" style="line-height:1.6">Bu klasörleri izliyorum, gelen belgeyi kendim alıyorum:</div>
-      <ul style="margin:8px 0 0;padding-left:18px;line-height:1.8"><li><span class="num">C:\\Users\\Mert\\Downloads</span> (PDF faturalar)</li><li>Gelen e-Faturalar (her gece 00:00)</li><li>WhatsApp: <span class="num">0850 ••• 00 00</span></li></ul>
-      <div class="why" style="margin-top:12px">Ayar: güven skoru %95 üstündeki kayıtları otomatik kaydet. Altındakileri önce bana sor.</div>
+    <div class="card"><h2>Belge gönderme yolları</h2>
+      <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">${qr()}<div class="sub" style="flex:1;min-width:160px;line-height:1.55"><b style="color:var(--fg)">Telefondan yükle</b><br>Kamerayla QR kodu okut, fişin fotoğrafını çek. Uygulama gerekmez.</div></div>
+      <table style="margin-top:12px"><tbody>
+        <tr><td>Belge e-postası</td><td class="r num" style="white-space:normal">lezzetduragi@belge.mizan.app</td></tr>
+        <tr><td>WhatsApp</td><td class="r num">0850 ••• 00 00</td></tr>
+        <tr><td>İzlenen klasör</td><td class="r num">C:\\Users\\Mert\\Downloads</td></tr>
+        <tr><td>Gelen e-Faturalar</td><td class="r">Her gece otomatik</td></tr>
+      </tbody></table>
+      <div class="why" style="margin-top:10px">Aynı belge ikinci kez gelirse (aynı VKN, aynı belge no) kaydetmem, sana sorarım.</div>
     </div>
   </div>
   <div class="card" style="margin-top:14px;padding:0"><div class="tbl-wrap"><table><thead><tr><th>Tarih</th><th>Açıklama</th><th>Tedarikçi</th><th>Kategori</th><th class="r">KDV %</th><th class="r">Tutar</th><th>Kaynak</th></tr></thead><tbody>
-    ${giderler.map(g=>`<tr><td class="num">${g.tarih}</td><td>${esc(g.aciklama)}</td><td>${esc(g.tedarikci)}</td><td>${esc(g.kategori)}</td><td class="r num">%${g.kdv}</td><td class="r num">${TL(g.tutar)}</td><td>${g.ai?'<span class="pill p-ai">AI · '+esc(g.kaynak)+'</span>':'<span class="pill p-ink">'+esc(g.kaynak)+'</span>'}</td></tr>`).join('')}
-  </tbody></table></div></div>`;
+    ${giderler.map(g=>`<tr><td class="num">${g.tarih}</td><td>${esc(g.aciklama)}</td><td>${esc(g.tedarikci)}</td><td>${esc(g.kategori)}</td><td class="r num">%${g.kdv}</td><td class="r num">${TL(g.tutar)}</td><td>${g.ai?'<span class="pill p-ai">AI · '+esc(g.kaynak)+'</span>':'<span class="sub">'+esc(g.kaynak)+'</span>'}</td></tr>`).join('')}
+  </tbody></table></div></div>` : ''}
+  ${s==='Onay bekleyen' ? `
+  <div class="card" style="padding:0">
+    <div class="bulkbar"><label class="sub" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="hepsi"> Tümünü seç</label><span style="flex:1"></span><span class="sub">Fişler de faturalar da toplu onaylanır</span><button class="btn sm pri" id="bulk-onay">Seçilenleri onayla</button></div>
+    <div class="tbl-wrap"><table><thead><tr><th></th><th>Belge</th><th>İçerik</th><th class="r">Tutar</th><th>Asistanın notu</th></tr></thead><tbody>
+    ${onaylar.map(o=>`<tr${o.warn?' class="warnrow"':''}><td><input type="checkbox" class="osec" data-oid="${o.id}" ${o.warn?'':'checked'} aria-label="${esc(o.ted)} seç"></td><td><b>${o.tur}</b><div class="sub" style="font-size:12px">${esc(o.kaynak)}</div></td><td style="white-space:normal">${esc(o.ted)}<div class="sub" style="font-size:12px">${esc(o.ack)} · KDV ${o.kdv}</div></td><td class="r num">${TL(o.tutar)}</td><td style="white-space:normal;min-width:200px">${o.warn?'<span class="pill p-warn">Kontrol et</span> ':''}<span class="sub">${esc(o.not)} · güven %${o.guv}</span></td></tr>`).join('') || `<tr><td colspan="5" class="sub">Onay bekleyen belge yok.</td></tr>`}
+    </tbody></table></div>
+  </div>
+  <div class="why" style="margin-top:10px">Senin düzelttiğin her kayıttan öğreniyorum. Bu ay 14 düzeltmeden sonra Migros fişlerini artık soru sormadan "mutfak malzemesi" olarak öneriyorum. Mali müşavirin bir limit belirlerse, o limitin altındaki sorunsuz faturaları otomatik onaylayabilirim (Ayarlar → Asistan).</div>` : ''}
+  ${s==='İşlem durumu' ? `
+  <div class="grid kpis"><div class="card kpi"><div class="l">Okunuyor</div><div class="v num">2</div><div class="d sub">Ortalama 6 saniye</div></div><div class="card kpi"><div class="l">Okunamadı</div><div class="v num">1</div><div class="d down">Bulanık fotoğraf, yenisini istedim</div></div><div class="card kpi"><div class="l">Bugün gelen</div><div class="v num">9</div></div><div class="card kpi"><div class="l">Bu ay işlenen</div><div class="v num">214</div></div></div>
+  <div class="card" style="margin-top:14px;padding:0"><div class="tbl-wrap"><table><thead><tr><th>Kanal</th><th class="r">Bugün</th><th>Son belge</th><th>Durum</th></tr></thead><tbody>
+    <tr><td>WhatsApp</td><td class="r num">3</td><td class="num">01:58</td><td><span class="pill p-ok">Çalışıyor</span></td></tr>
+    <tr><td>Belge e-postası</td><td class="r num">2</td><td class="num">00:40</td><td><span class="pill p-ok">Çalışıyor</span></td></tr>
+    <tr><td>QR ile telefon</td><td class="r num">1</td><td class="num">Dün 23:10</td><td><span class="pill p-ok">Çalışıyor</span></td></tr>
+    <tr><td>Sürükle-bırak / klasör</td><td class="r num">1</td><td class="num">Dün 18:42</td><td><span class="pill p-ok">Çalışıyor</span></td></tr>
+    <tr><td>Gece e-Fatura çekimi</td><td class="r num">2</td><td class="num">00:12</td><td><span class="pill p-ok">Son 10 gün tarandı</span></td></tr>
+    <tr><td>Okunamayan</td><td class="r num">1</td><td class="num">Dün 21:05</td><td><span class="pill p-warn">Yenisi istendi</span> <button class="btn sm" data-toast="Asistan WhatsApp'tan net bir fotoğraf istedi (demo).">Tekrar iste</button></td></tr>
+  </tbody></table></div></div>` : ''}
+  ${s==='Diğer belgeler' ? `
+  <div class="card" style="padding:0"><div class="bulkbar"><span class="sub">Fatura olmayan belgeler: sözleşme, bildirge, levha, ruhsat. Asistan özetini çıkarır, müşavirle paylaşılır.</span><span style="flex:1"></span><button class="btn sm pri" data-toast="Dosya seçme penceresi açılacak (demo).">+ Belge ekle</button></div>
+  <div class="tbl-wrap"><table><thead><tr><th>Belge</th><th>Tür</th><th>Asistanın özeti</th><th>Müşavir</th><th></th></tr></thead><tbody>
+    <tr><td>Kira sözleşmesi 2026.pdf</td><td>Sözleşme</td><td class="sub" style="white-space:normal">Aylık 30.000 ₺, stopajlı, bitiş 31.12.2026. Yenileme için 30 gün önce hatırlatacağım.</td><td><span class="pill p-ok">Gönderildi</span></td><td><button class="btn sm">Önizle</button></td></tr>
+    <tr><td>SGK işe giriş · Ayşe K.pdf</td><td>SGK bildirgesi</td><td class="sub" style="white-space:normal">01.09.2026 işe giriş, kasiyer.</td><td><span class="pill p-ok">Gönderildi</span></td><td><button class="btn sm">Önizle</button></td></tr>
+    <tr><td>Vergi levhası 2025.jpg</td><td>Levha</td><td class="sub" style="white-space:normal">Kadıköy VD, VKN 1234567890.</td><td><span class="pill p-ink">Arşivde</span></td><td><button class="btn sm">Önizle</button></td></tr>
+  </tbody></table></div></div>` : ''}
+  ${s==='Şablonlar' ? `
+  <div class="card" style="padding:0"><div class="bulkbar"><span class="sub">Sık gelen belgeler için hazır kayıt kalıbı. Asistan uygun belgeye kendiliğinden uygular.</span><span style="flex:1"></span><button class="btn sm pri" data-toast="Yeni şablon formu açılacak (demo).">+ Şablon</button></div>
+  <div class="tbl-wrap"><table><thead><tr><th>Şablon</th><th>Hesap</th><th>KDV</th><th>Özel kural</th><th class="r">Kullanım</th></tr></thead><tbody>
+    <tr><td>Akaryakıt (şirket aracı)</td><td class="num">770 Genel Yönetim Gid.</td><td>%20</td><td class="sub" style="white-space:normal">Binek araç gider kısıtlaması, oranı kural tablosundan</td><td class="r num">9</td></tr>
+    <tr><td>Mutfak malzemesi</td><td class="num">150 İlk Madde ve Malzeme</td><td>Ürüne göre</td><td class="sub" style="white-space:normal">Fişteki her kalemin KDV oranı ayrı satır</td><td class="r num">38</td></tr>
+    <tr><td>Kira</td><td class="num">770 Genel Yönetim Gid.</td><td>—</td><td class="sub" style="white-space:normal">Stopaj satırı 360 Ödenecek Vergi ve Fonlar</td><td class="r num">11</td></tr>
+    <tr><td>Elektrik / su / doğalgaz</td><td class="num">770 Genel Yönetim Gid.</td><td>%20</td><td class="sub">Cari otomatik eşleşir</td><td class="r num">22</td></tr>
+  </tbody></table></div></div>` : ''}
+  ${s==='Çöp kutusu' ? `
+  <div class="why" style="margin-bottom:10px">Burada yalnızca taslaklar ve onaylanmamış belgeler durur. Onaylanmış kayıtlar silinmez, yanlışsa ters kayıtla düzeltilir; böylece defter her zaman tutarlı kalır.</div>
+  <div class="card" style="padding:0"><div class="tbl-wrap"><table><thead><tr><th>Silinme</th><th>Ne</th><th>Kim</th><th>Neden</th><th></th></tr></thead><tbody>
+    ${copKutusu.map((c,i)=>`<tr><td class="num">${c.tarih}</td><td>${esc(c.ne)}</td><td>${esc(c.kim)}</td><td class="sub">${esc(c.neden)}</td><td><button class="btn sm" data-cop="${i}">Geri al</button> <button class="btn sm" data-toast="Kalıcı silme 30 gün sonra otomatik (demo).">Kalıcı sil</button></td></tr>`).join('') || '<tr><td colspan="5" class="sub">Çöp kutusu boş.</td></tr>'}
+  </tbody></table></div></div>` : ''}`; };
 
 function tara(){
   const box = $('#scanbox'); if(!box) return;
@@ -432,18 +508,46 @@ V['cari-detay'] = () => { const c = cariler.find(x=>x.id===param) || cariler[0];
   ${fl.slice().reverse().map(f=>{ const t=top(f); b+= f.tur==='Satış'?t:-t; const rows=[`<tr><td class="num">${f.tarih}</td><td class="num">${f.no}</td><td>${f.tur} faturası</td><td class="r num">${f.tur==='Satış'?TL(t):''}</td><td class="r num">${f.tur==='Alış'?TL(t):''}</td><td class="r num">${TL(b)}</td></tr>`]; if(f.durum==='Ödendi'){ b-= f.tur==='Satış'?t:-t; rows.push(`<tr><td class="num">${f.tarih}</td><td>Tahsilat</td><td>Banka</td><td></td><td class="r num">${TL(t)}</td><td class="r num">${TL(b)}</td></tr>`);} return rows.join(''); }).join('') || '<tr><td colspan="6" class="sub" style="padding:20px">Hareket yok.</td></tr>'}
   </tbody></table></div></div>`; };
 
-V.banka = () => `
-  <div class="head"><div><h1>Kasa ve Banka</h1><div class="sub">Ekstreyi yükle ya da bankayı bağla, hareketleri asistan eşleştirsin</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn">Ekstre yükle (PDF/Excel)</button><button class="btn pri">+ Kasa hareketi</button></div></div>
+V.banka = () => { const s = param || 'Hareketler'; return `
+  <div class="head"><div><h1>Kasa ve Banka</h1><div class="sub">Ekstreyi yükle ya da bankayı bağla, hareketleri asistan eşleştirsin</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn">Ekstre yükle (PDF/Excel)</button><button class="btn pri">+ Kasa / banka hareketi</button></div></div>
+  ${sekme('banka', ['Hareketler','Virmanlar','Kurallar','Hesaplar'], s)}
+  ${s==='Hareketler' ? `
   <div class="grid kpis" style="margin-bottom:14px">
     <div class="card kpi"><div class="l">İş Bankası · Vadesiz TL</div><div class="v num">68.940,15 ₺</div><div class="d sub">Son ekstre 26.11.2026</div></div>
     <div class="card kpi"><div class="l">Garanti BBVA · POS hesabı</div><div class="v num">11.020,00 ₺</div></div>
     <div class="card kpi"><div class="l">Kasa (nakit)</div><div class="v num">4.250,00 ₺</div></div>
   </div>
-  <div class="card" style="padding:0"><div class="tbl-wrap"><table><thead><tr><th>Tarih</th><th>Banka açıklaması</th><th class="r">Tutar</th><th>Eşleşme</th><th></th></tr></thead><tbody>
+  <div class="card" style="padding:0">
+  <div class="bulkbar"><span class="sub">Eşleşenleri tek seferde muhasebeleştir. Kayıt gerektirmeyenler (kendi hesapların arası) yok sayılır.</span><span style="flex:1"></span><button class="btn sm" data-toast="2 hareket kayıt gerektirmiyor olarak işaretlendi (demo).">Kayıt gerektirmeyenleri yok say</button><button class="btn sm pri" data-toast="5 eşleşen hareket muhasebeleştirildi. Fiş no BNK-2026-11-0064 ile 0068 arası.">Eşleşenleri muhasebeleştir</button></div>
+  <div class="tbl-wrap"><table><thead><tr><th>Tarih</th><th>Banka açıklaması</th><th class="r">Tutar</th><th>Eşleşme</th><th></th></tr></thead><tbody>
   ${banka.map((h,i)=>`<tr><td class="num">${h.tarih}</td><td class="num" style="font-size:12px">${esc(h.aciklama)}</td><td class="r num ${h.tutar<0?'down':'up'}">${TL(h.tutar)}</td>
-    <td>${h.durum==='eslesti'?`<span class="pill p-ok">Eşleşti</span> <span class="sub">${esc(h.eslesme)}</span>`: h.durum==='oneri'?`<span class="pill p-ai">Öneri · %${h.guven}</span> <span class="sub">${esc(h.eslesme)}</span>`:`<span class="pill p-warn">Sana soruyor</span> <span class="sub">Bu ödeme ne için?</span>`}</td>
+    <td>${h.durum==='eslesti'?`<span class="pill p-ok">Eşleşti</span> <span class="sub">${esc(h.eslesme)}</span>`: h.durum==='oneri'?`<span class="pill p-ai">Öneri · %${h.guven}</span> <span class="sub">${esc(h.eslesme)}</span>`: h.durum==='virman'?`<span class="pill p-ink">Virman</span> <span class="sub">${esc(h.eslesme)}</span>`:`<span class="pill p-warn">Soru sordum</span> <span class="sub">Ana Sayfa'da</span>`}</td>
     <td>${h.durum==='oneri'?`<button class="btn sm pri" data-onay="${i}">Onayla</button>`: h.durum==='soru'?`<button class="btn sm" data-go="ana">Cevapla</button>`:''}</td></tr>`).join('')}
-  </tbody></table></div></div>`;
+  </tbody></table></div></div>` : ''}
+  ${s==='Virmanlar' ? `
+  <div class="why" style="margin-bottom:10px">Kendi hesapların arasındaki para transferi gelir ya da gider değildir. İki ucunu bulup birbirine bağlıyorum, dövizli olanda kur farkını ayrıca hesaplıyorum.</div>
+  <div class="card" style="padding:0"><div class="tbl-wrap"><table><thead><tr><th>Tarih</th><th>Çıkan hesap</th><th>Giren hesap</th><th class="r">Tutar</th><th>Durum</th></tr></thead><tbody>
+    <tr><td class="num">25.11.2026</td><td>İş Bankası TL</td><td>Garanti POS</td><td class="r num">5.000,00 ₺</td><td><span class="pill p-ok">İki ucu eşleşti</span></td></tr>
+    <tr><td class="num">18.11.2026</td><td>İş Bankası USD</td><td>İş Bankası TL</td><td class="r num">1.000,00 $ → 42.150,00 ₺</td><td><span class="pill p-ok">Eşleşti</span> <span class="sub">İşlem günü kuru 42,1500 · kur farkı 0,00 ₺</span></td></tr>
+    <tr><td class="num">12.11.2026</td><td>Kasa</td><td>İş Bankası TL</td><td class="r num">12.000,00 ₺</td><td><span class="pill p-warn">Karşı hareket bekleniyor</span> <button class="btn sm" data-toast="Sürükle-bırak ile eşleştirme açılacak (demo).">Elle eşleştir</button></td></tr>
+  </tbody></table></div></div>` : ''}
+  ${s==='Kurallar' ? `
+  <div class="card" style="padding:0"><div class="bulkbar"><span class="sub">Banka açıklamasında bu ifade geçerse hareketi doğrudan şu hesaba yaz. Düzelttiğin eşleşmelerden yeni kural öneririm.</span><span style="flex:1"></span><button class="btn sm pri" data-toast="Yeni kural formu açılacak (demo).">+ Kural</button></div>
+  <div class="tbl-wrap"><table><thead><tr><th>Açıklamada geçerse</th><th>Kaydedilecek yer</th><th>Banka masrafını ayır</th><th class="r">Bu ay uygulandı</th></tr></thead><tbody>
+    <tr><td class="num">POS GÜN SONU</td><td>Kredi kartlı satış tahsilatı</td><td>Evet</td><td class="r num">26</td></tr>
+    <tr><td class="num">POS KOMISYON</td><td>Banka masrafı (POS komisyonu)</td><td>—</td><td class="r num">4</td></tr>
+    <tr><td class="num">EFT UCRETI · HAVALE MASRAFI</td><td>Banka masrafı, ana tutardan ayrı satır</td><td>—</td><td class="r num">7</td></tr>
+    <tr><td class="num">ENERJISA</td><td>Enerjisa Elektrik (cari)</td><td>Evet</td><td class="r num">1</td></tr>
+    <tr><td class="num">SGK</td><td>SGK prim ödemesi</td><td>Evet</td><td class="r num">1</td></tr>
+  </tbody></table></div></div>` : ''}
+  ${s==='Hesaplar' ? `
+  <div class="card" style="padding:0"><div class="tbl-wrap"><table><thead><tr><th>Hesap</th><th>Para birimi</th><th>Bağlantı</th><th>Fiş serisi</th><th class="r">Son fiş no</th><th></th></tr></thead><tbody>
+    <tr><td>İş Bankası · Vadesiz</td><td>TL</td><td><span class="pill p-ok">Açık bankacılık</span></td><td class="num">BNK-2026-11</td><td class="r num">0063</td><td><button class="btn sm" data-toast="Seri numarası yeni ay için sıfırlanacak (demo).">Seriyi sıfırla</button></td></tr>
+    <tr><td>İş Bankası · USD</td><td>USD</td><td><span class="pill p-ok">Açık bankacılık</span></td><td class="num">BNK-2026-11</td><td class="r num">0063</td><td></td></tr>
+    <tr><td>Garanti BBVA · POS</td><td>TL</td><td><span class="pill p-ink">Ekstre yükleme</span></td><td class="num">BNK-2026-11</td><td class="r num">0063</td><td></td></tr>
+    <tr><td>Kasa</td><td>TL</td><td>—</td><td class="num">KSA-2026-11</td><td class="r num">0021</td><td></td></tr>
+  </tbody></table></div></div>
+  <div class="why" style="margin-top:10px">Dövizli hareketlerde TCMB kuru kendiliğinden gelir; ay sonunda döviz hesaplarının değerlemesini ayrı fişle yaparım.</div>` : ''}`; };
 
 V.stok = () => `
   <div class="head"><div><h1>Stok</h1><div class="sub">Satış faturası kesildikçe stok kendiliğinden düşer</div></div><button class="btn pri">+ Yeni ürün</button></div>
@@ -467,15 +571,63 @@ V.raporlar = () => { const o=ozet(); const ay=[['Haz',92,61],['Tem',104,66],['A�
       <div class="why" style="margin-top:10px">Beyanname son günü 26 Aralık 2026. Mali müşavirin Selin Hanım taslağı gördü.</div>
     </div>
   </div>
-  <div class="grid kpis" style="margin-top:14px">${['Gelir tablosu','Mizan','Cari yaşlandırma','Ürün bazında satış','Nakit akış tahmini','Ba-Bs özeti'].map(r=>`<button class="card" style="text-align:left;cursor:pointer"><b>${r}</b><div class="sub">Aç →</div></button>`).join('')}</div>`; };
+  <div class="grid two" style="margin-top:14px">
+    <div class="card"><h2>Dijital denetim <span class="pill p-warn">2 uyarı</span></h2>
+      <table><tbody>
+        <tr><td>Satış faturalarında sıra numarası atlaması</td><td class="r"><span class="pill p-ok">Yok</span></td></tr>
+        <tr><td>Alış-satış dengesi ve KDV oranı kontrolü</td><td class="r"><span class="pill p-ok">Uyumlu</span></td></tr>
+        <tr><td>Tevkifatlı faturalar</td><td class="r"><span class="pill p-ok">Kod ve oran doğru</span></td></tr>
+        <tr><td style="white-space:normal">25.11 irsaliyesi kesildi, faturası yok. 7 günlük süre 02.12'de doluyor</td><td class="r"><span class="pill p-warn">4 gün kaldı</span></td></tr>
+        <tr><td style="white-space:normal">Mükerrer olabilecek fiş (Migros, fiş no 0047)</td><td class="r"><button class="btn sm" data-go="giderler" data-p="Onay bekleyen">Bak</button></td></tr>
+      </tbody></table>
+    </div>
+    <div class="card"><h2>Dönem kontrol</h2>
+      <table><thead><tr><th>Dönem</th><th>Belgeler</th><th>Durum</th></tr></thead><tbody>
+        <tr><td>Eylül 2026</td><td>Tamam, beyanname verildi</td><td><span class="pill p-ink">Kilitli</span></td></tr>
+        <tr><td>Ekim 2026</td><td>Tamam, beyanname verildi</td><td><span class="pill p-ink">Kilitli</span></td></tr>
+        <tr><td>Kasım 2026</td><td>1 eksik (kira dekontu)</td><td><span class="pill p-warn">Açık</span></td></tr>
+      </tbody></table>
+      <div class="why" style="margin-top:10px">Kilitli döneme kayıt girilemez. Açmak yalnızca mali müşavirin yetkisinde ve gerekçesiyle kayda geçer.</div>
+    </div>
+  </div>
+  <h2 style="margin:18px 0 8px;font-size:15px">Tüm raporlar</h2>
+  <div class="rgrp">${[
+    ['Muhasebe',['Gelir tablosu','Bilanço','Mizan','Yevmiye ve kebir']],
+    ['Vergi',['KDV indirim listesi','Tevkifatlı satışlar','Ba-Bs özeti','Fatura bilgileri listesi']],
+    ['Cari, stok, nakit',['Cari yaşlandırma','Ürün bazında satış','Nakit akış tahmini']],
+    ['Kontrol',['AI onay raporu','Belge ve banka istatistikleri','Denetim kayıtları']],
+  ].map(([g,l])=>`<div class="card"><b>${g}</b>${l.map(r=>`<button class="rlink" data-toast="${r} açılacak, Excel ve PDF olarak alınabilir (demo).">${r}<span>→</span></button>`).join('')}</div>`).join('')}
+  <div class="card"><b>Hesaplayıcılar</b>${['Gelir vergisi','Finansman gider kısıtlaması','Binek otomobil gider kısıtlaması'].map(r=>`<button class="rlink" data-go="hesap" data-p="${r}">${r}<span>→</span></button>`).join('')}</div></div>`; };
+
+V.hesap = () => { const h = param || 'Gelir vergisi'; const alanlar = {
+  'Gelir vergisi':['Yıllık vergi matrahı (₺)','Gelir türü'],
+  'Finansman gider kısıtlaması':['Toplam finansman gideri (₺)','Öz kaynak (₺)','Yabancı kaynak (₺)'],
+  'Binek otomobil gider kısıtlaması':['Araç alış bedeli (₺)','Aylık kira bedeli (₺)','Yıllık araç giderleri (₺)'] }[h] || [];
+  return `
+  <div class="head"><div><h1>${esc(h)} hesaplama</h1><div class="sub">Tutarlar ve oranlar yılın kural tablosundan gelir; sonuç kayda kanunen kabul edilmeyen gider (KKEG) olarak da işlenebilir</div></div><button class="btn" data-go="raporlar">← Raporlar</button></div>
+  <div class="card"><div class="form">${alanlar.map((a,i)=>`<div class="fld"><label for="h${i}">${a}</label><input id="h${i}" class="inp num" placeholder="0,00"></div>`).join('')}<div class="fld"><label for="hy">Yıl</label><select id="hy" class="inp"><option>2026</option><option>2025</option></select></div></div>
+  <div class="formbar"><button class="btn pri" data-toast="Demo: 2026 tutarları resmî kaynaktan doğrulanınca hesap çalışacak.">Hesapla</button></div>
+  <div class="why" style="margin-top:10px">Sonuç bilgilendirme amaçlıdır; gerçek sürümde Kasım kayıtlarından otomatik doldurulur ve mali müşavirin onayına gider.</div></div>`; };
 
 V.ebelge = () => `
-  <div class="head"><div><h1>e-Belgeler</h1><div class="sub">GİB ile e-Fatura, e-Arşiv ve e-İrsaliye · entegratör bağlantısı aktif</div></div></div>
-  <div class="grid kpis"><div class="card kpi"><div class="l">Bu ay gönderilen</div><div class="v num">6</div></div><div class="card kpi"><div class="l">Gelen (onay bekleyen)</div><div class="v num">1</div><div class="d"><span class="pill p-warn">8 gün içinde yanıtla</span></div></div><div class="card kpi"><div class="l">Paket hakkı</div><div class="v num">44 / 50</div><div class="d sub">Ay sonuna kadar kalan e-belge</div></div></div>
-  <div class="card" style="margin-top:14px"><h2>Gelen e-Fatura</h2><div class="ask" style="border-left-color:var(--warn)"><p><b>Anadolu Gıda San.</b> · AND2026007790 · <span class="num">5.832,00 ₺</span><br><span class="sub">Asistan: Sipariş kayıtlarınla uyumlu, kabul etmeni öneririm.</span></p><div class="acts"><button class="btn sm pri" data-toast="Fatura kabul edildi ve alışlara işlendi.">Kabul et</button><button class="btn sm" data-toast="Red gerekçesi istenecek (demo).">Reddet</button></div></div></div>`;
+  <div class="head"><div><h1>e-Belgeler</h1><div class="sub">GİB ile e-Fatura, e-Arşiv, e-İrsaliye, e-SMM · entegratör bağlantısı aktif</div></div><button class="btn" data-toast="Bütün gelen faturalar şimdi çekiliyor (demo).">Şimdi çek</button></div>
+  <div class="grid kpis"><div class="card kpi"><div class="l">Bu ay gönderilen</div><div class="v num">6</div></div><div class="card kpi"><div class="l">Gelen (onay bekleyen)</div><div class="v num">2</div><div class="d"><span class="pill p-warn">8 gün içinde yanıtla</span></div></div><div class="card kpi"><div class="l">Paket hakkı</div><div class="v num">44 / 50</div><div class="d sub">Ay sonuna kadar kalan e-belge</div></div></div>
+  <div class="card" style="margin-top:14px"><h2>Gelen e-Faturalar <button class="btn sm pri" data-toast="2 fatura kabul edildi, satırları stoğa işlendi.">Hepsini kabul et</button></h2>
+    <div class="ask" style="border-left-color:var(--warn)"><p><b>Anadolu Gıda San.</b> · AND2026007790 · <span class="num">5.832,00 ₺</span><br><span class="sub">Asistan: Sipariş kayıtlarınla uyumlu, kabul etmeni öneririm. 4 kalem stok kartlarıyla eşleşti.</span></p><div class="acts"><button class="btn sm pri" data-toast="Fatura kabul edildi, alışlara ve stoğa işlendi.">Kabul et</button><button class="btn sm" data-toast="Red gerekçesi istenecek (demo).">Reddet</button></div></div>
+    <div class="ask" style="border-left-color:var(--warn)"><p><b>Metro Toptan Ticaret</b> · MTR2026119310 · <span class="num">7.340,00 ₺</span><br><span class="sub">Asistan: 12 kalemden 11'i stok kartıyla eşleşti, "Peçete 2 katlı" için yeni stok kartı açmamı ister misin?</span></p><div class="acts"><button class="btn sm pri" data-toast="Yeni stok kartı açıldı, fatura stoğa işlendi.">Kart aç ve kabul et</button><button class="btn sm" data-go="stok">Stoka bak</button></div></div>
+  </div>
+  <div class="grid two" style="margin-top:14px">
+    <div class="card"><h2>Otomatik çekim</h2>
+      <table><tbody><tr><td>Zamanlama</td><td class="r">Her gece 00:00'dan sonra</td></tr><tr><td>Taranan aralık</td><td class="r">Son 10 gün</td></tr><tr><td>Son çekim</td><td class="r num">Bugün 00:12 · 2 yeni</td></tr><tr><td>e-Arşiv faturalar (GİB portalı)</td><td class="r">Dahil</td></tr></tbody></table>
+    </div>
+    <div class="card"><h2>Entegratör bağlantıları</h2>
+      <table><tbody><tr><td>Ana entegratör</td><td class="r"><span class="pill p-ok">Bağlı</span></td></tr><tr><td>Bağlantı türü</td><td class="r">API anahtarı</td></tr><tr><td>Desteklenen</td><td class="r" style="white-space:normal">e-Fatura, e-Arşiv, e-İrsaliye, e-SMM, e-Müstahsil</td></tr></tbody></table>
+      <div class="why" style="margin-top:10px">Başka bir entegratörden geçiyorsan onu da ekleyebilirsin; faturalar hepsinden toplanır.</div>
+    </div>
+  </div>`;
 
 V.musavir = () => `
-  <div class="head"><div><h1>Mali Müşavirim</h1><div class="sub">Selin Kaya SMMM · Kayıtlar her gece aktarılıyor</div></div><button class="btn">Mesaj gönder</button></div>
+  <div class="head"><div><h1>Mali Müşavirim</h1><div class="sub">Selin Kaya SMMM · Kayıtlar her gece aktarılıyor</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-go="panel">Müşavirin gördüğü ekran</button><button class="btn">Mesaj gönder</button></div></div>
   <div class="grid two">
     <div class="card"><h2>Müşavirin istedikleri <span class="pill p-warn">1 açık</span></h2>
       <div class="ask" style="border-left-color:var(--warn)"><p>Kasım ayı kira sözleşmesi veya kira ödeme dekontu eksik.</p><div class="acts"><label class="btn sm pri" for="kira-dek">Dosya yükle</label><input id="kira-dek" type="file" hidden></div></div>
@@ -486,20 +638,160 @@ V.musavir = () => `
       <div class="why" style="margin-top:10px">Müşavirin kendi panelinden tüm kayıtlarını görebilir. Sen bir şey göndermek zorunda kalmazsın.</div></div>
   </div>`;
 
-V.ayarlar = () => `
-  <div class="head"><div><h1>Ayarlar</h1><div class="sub">Firma, kullanıcılar, asistanın yetkileri</div></div></div>
-  <div class="card"><h2>Asistanın yetkileri</h2>
-  ${[['Güven %95 üstündeki giderleri otomatik kaydet',true],['Banka hareketlerini otomatik eşleştir',true],['Satış faturasını onaysız gönder',false],['Geciken alacaklar için hatırlatma taslağı hazırla',true],['Mevzuat değişikliklerinde beni uyar',true]].map((r,i)=>`<label style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)" for="yt${i}"><span>${r[0]}</span><input type="checkbox" id="yt${i}" ${r[1]?'checked':''}></label>`).join('')}
-  </div>`;
+V.ayarlar = () => { const s = param || 'Firma'; return `
+  <div class="head"><div><h1>Ayarlar</h1><div class="sub">Firma, şubeler, kullanıcılar, hesaplar, asistan, güvenlik ve bağlantılar</div></div></div>
+  ${sekme('ayarlar', ['Firma','Şubeler','Kullanıcılar','Varsayılan hesaplar','Asistan','Güvenlik','Bağlantılar','Uygulamalar','Abonelik'], s)}
+  ${s==='Firma' ? `
+  <div class="card"><div class="form">
+    <div class="fld"><label for="a-vkn">VKN / TCKN</label><input id="a-vkn" class="inp num" value="1234567890"></div>
+    <div class="fld" style="justify-content:flex-end"><button class="btn ai" data-toast="Ünvan, vergi dairesi ve adres GİB / TÜRMOB KPS kaydından dolduruldu (demo).">VKN ile otomatik doldur</button></div>
+    <div class="fld" style="grid-column:span 2"><label for="a-unv">Ünvan</label><input id="a-unv" class="inp" value="Mert Aydın · Lezzet Durağı Kafe"></div>
+    <div class="fld"><label for="a-vd">Vergi dairesi</label><input id="a-vd" class="inp" value="Kadıköy"></div>
+    <div class="fld"><label for="a-nace">Faaliyet (NACE) kodu</label><input id="a-nace" class="inp num" value="56.30 (örnek)"></div>
+    <div class="fld"><label for="a-def">Defter türü</label><select id="a-def" class="inp"><option>İşletme defteri</option><option>Bilanço</option><option>Serbest meslek kazanç defteri</option></select></div>
+    <div class="fld"><label for="a-ef">e-Belge durumu</label><select id="a-ef" class="inp"><option>e-Fatura mükellefi</option><option>Yalnız e-Arşiv</option></select></div>
+  </div><div class="why" style="margin-top:10px">NACE kodu faturadaki KDV oranının kontrolünde kullanılır. Defter türü değişirse (örneğin bilanço sınırı aşılırsa) seni önceden uyarırım.</div></div>` : ''}
+  ${s==='Şubeler' ? `
+  <div class="card" style="padding:0"><div class="bulkbar"><span class="sub">Her şubenin kendi kasası, belge e-postası ve çalışanları olur; raporlar şube bazında da alınır.</span><span style="flex:1"></span><button class="btn sm pri">+ Şube</button></div><div class="tbl-wrap"><table><thead><tr><th>Şube</th><th>Adres</th><th>Belge e-postası</th><th>Çalışan</th><th>Durum</th></tr></thead><tbody>
+    <tr><td>Kadıköy (merkez)</td><td>Caferağa Mah., Kadıköy</td><td class="num">lezzetduragi@belge.mizan.app</td><td>2</td><td><span class="pill p-ok">Aktif</span></td></tr>
+    <tr><td>Moda</td><td>Moda Cad., Kadıköy</td><td class="num">lezzetduragi.moda@belge.mizan.app</td><td>1</td><td><span class="pill p-ok">Aktif</span></td></tr>
+  </tbody></table></div></div>` : ''}
+  ${s==='Kullanıcılar' ? `
+  <div class="card" style="padding:0"><div class="bulkbar"><span class="sub">Kullanıcı sayısı sınırsız. Herkes yalnızca yetkisi olan ekranları görür.</span><span style="flex:1"></span><button class="btn sm pri">+ Kullanıcı davet et</button></div><div class="tbl-wrap"><table><thead><tr><th>Kişi</th><th>Rol</th><th>Görebildikleri</th><th>Durum</th></tr></thead><tbody>
+    <tr><td>Mert Aydın</td><td>İşletme sahibi</td><td class="sub">Her şey</td><td><span class="pill p-ok">Aktif</span></td></tr>
+    <tr><td>Ayşe K.</td><td>Kasiyer</td><td class="sub">Satış faturası, kasa, fiş yükleme</td><td><span class="pill p-ok">Aktif</span></td></tr>
+    <tr><td>Selin Kaya SMMM</td><td>Mali müşavir</td><td class="sub">Her şey + dönem açma/kapama</td><td><span class="pill p-ok">Aktif</span></td></tr>
+    <tr><td>Can D.</td><td>Salt okunur</td><td class="sub">Raporlar</td><td><span class="pill p-ink">Pasif</span></td></tr>
+  </tbody></table></div></div>` : ''}
+  ${s==='Varsayılan hesaplar' ? `
+  <div class="card" style="padding:0"><div class="tbl-wrap"><table><thead><tr><th>İşlem</th><th>Hesap (Tekdüzen Hesap Planı)</th></tr></thead><tbody>
+    <tr><td>Satışlar</td><td class="num">600 Yurt İçi Satışlar</td></tr><tr><td>Hesaplanan KDV</td><td class="num">391 Hesaplanan KDV</td></tr><tr><td>İndirilecek KDV</td><td class="num">191 İndirilecek KDV</td></tr><tr><td>Nakit tahsilat / ödeme</td><td class="num">100 Kasa</td></tr><tr><td>Banka tahsilat / ödeme</td><td class="num">102 Bankalar</td></tr><tr><td>Hammadde alışı</td><td class="num">150 İlk Madde ve Malzeme</td></tr><tr><td>Satılan hazır ürünler</td><td class="num">153 Ticari Mallar</td></tr><tr><td>Stopaj</td><td class="num">360 Ödenecek Vergi ve Fonlar</td></tr>
+  </tbody></table></div></div><div class="why" style="margin-top:10px">Bu eşleşmeleri genelde mali müşavirin belirler; asistan yeni bir belgede bunları kullanır.</div>` : ''}
+  ${s==='Asistan' ? `
+  <div class="card"><h2>Asistanın yetkileri</h2>${anahtar([
+    ['Güven %95 üstündeki giderleri otomatik kaydet',true],
+    ['Banka hareketlerini otomatik eşleştir',true],
+    ['Mali müşavirin limiti altındaki sorunsuz faturaları otomatik onayla',true,'Alış limiti 5.000 ₺ · anormallik görülürse sorar'],
+    ['Satış faturasını onaysız gönder',false],
+    ['Geciken alacaklar için hatırlatma taslağı hazırla',true],
+    ['Süre uyarıları (7 gün fatura, beyanname, berat)',true],
+    ['Mevzuat değişikliklerinde beni uyar',true]],'yt')}</div>` : ''}
+  ${s==='Güvenlik' ? `
+  <div class="grid two">
+    <div class="card"><h2>Koruma</h2><table><tbody>
+      <tr><td>Şifreleme</td><td class="r sub" style="white-space:normal">Aktarımda TLS, depolamada AES-256</td></tr>
+      <tr><td>Verinin yeri</td><td class="r sub">Türkiye'deki sunucular</td></tr>
+      <tr><td>Yedek</td><td class="r sub" style="white-space:normal">Saatlik bu bilgisayarda, gecelik bulutta · 10 yıl</td></tr>
+      <tr><td>Son geri yükleme testi</td><td class="r num">01.11.2026</td></tr>
+      <tr><td>Son güvenlik testi</td><td class="r num">Ekim 2026</td></tr>
+      <tr><td>KVKK</td><td class="r"><button class="btn sm">Aydınlatma metni</button></td></tr>
+    </tbody></table>${anahtar([['İki adımlı giriş',true],['30 dakika işlem yoksa oturumu kapat',true]],'gv')}</div>
+    <div class="card"><h2>Denetim kayıtları</h2><table><thead><tr><th>Zaman</th><th>Kim</th><th>Ne</th></tr></thead><tbody>
+      <tr><td class="num">01:58</td><td>Asistan</td><td class="sub" style="white-space:normal">Shell fişini önerdi (güven %96)</td></tr>
+      <tr><td class="num">00:20</td><td>Sistem</td><td class="sub">63 kaydı Luca'ya aktardı</td></tr>
+      <tr><td class="num">Dün 22:14</td><td>Mert Aydın</td><td class="sub" style="white-space:normal">LDK2026000148'i e-Fatura olarak gönderdi</td></tr>
+      <tr><td class="num">Dün 17:02</td><td>Selin Kaya</td><td class="sub">Ekim dönemini kilitledi</td></tr>
+    </tbody></table><div class="why" style="margin-top:10px">Kayıtlar birbirine zincirlenir; sonradan değiştirilirse fark edilir.</div></div>
+  </div>` : ''}
+  ${s==='Bağlantılar' ? `
+  <div class="card" style="padding:0"><div class="tbl-wrap"><table><thead><tr><th>Bağlantı</th><th>Ne için</th><th>Durum</th><th></th></tr></thead><tbody>
+    <tr><td>e-Belge entegratörü</td><td class="sub">e-Fatura, e-Arşiv, e-İrsaliye gönderme ve alma</td><td><span class="pill p-ok">Bağlı</span></td><td></td></tr>
+    <tr><td>İş Bankası</td><td class="sub">Hareketleri anlık çekme</td><td><span class="pill p-ok">Bağlı</span></td><td></td></tr>
+    <tr><td>Mali müşavir programı (Luca)</td><td class="sub">Kayıtları her gece aktarma</td><td><span class="pill p-ok">Bağlı</span></td><td></td></tr>
+    <tr><td>Defter Beyan Sistemi</td><td class="sub">Basit usul ve işletme defteri kayıtları</td><td><span class="pill p-ink">Kullanılmıyor</span></td><td><button class="btn sm">Bağla</button></td></tr>
+    <tr><td>API anahtarı</td><td class="sub">Kendi yazılımın veya e-ticaret sitenle veri alışverişi</td><td class="num">mzn_live_••••3f9a</td><td><button class="btn sm">Yeni anahtar</button></td></tr>
+    <tr><td>Yapay zekâ araçları (MCP)</td><td class="sub">Kendi yapay zekâ aracından verine okuma izniyle erişim</td><td><span class="pill p-ink">Kapalı</span></td><td><button class="btn sm">Aç</button></td></tr>
+    <tr><td>Excel</td><td class="sub">Cari, stok, fatura, hesap planı içe ve dışa aktarma</td><td><span class="pill p-ok">Hazır</span></td><td><button class="btn sm">Şablon indir</button></td></tr>
+  </tbody></table></div></div>` : ''}
+  ${s==='Uygulamalar' ? `
+  <div class="grid two">
+    <div class="card"><h2>Mizan Cep (telefon ve tablet)</h2><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">${qr()}<div class="sub" style="flex:1;min-width:160px;line-height:1.55">iPhone ve Android. Fiş çek, fatura kes, bakiyeni gör, asistana sor. Mali müşavirinden gelen istekler bildirim olarak düşer.</div></div></div>
+    <div class="card"><h2>Bağlı cihazlar</h2><table><tbody>
+      <tr><td>Bu bilgisayar (masaüstü)</td><td class="r"><span class="pill p-ok">Eşitlendi</span></td></tr>
+      <tr><td>Mert'in telefonu</td><td class="r sub">Dün 23:10</td></tr>
+      <tr><td>Web (tarayıcı)</td><td class="r sub">3 gün önce</td></tr>
+    </tbody></table><div class="why" style="margin-top:10px">İnternet kesilirse masaüstü program çalışmaya devam eder, bağlantı gelince eşitler.</div></div>
+  </div>` : ''}
+  ${s==='Abonelik' ? `
+  <div class="card"><table><tbody>
+    <tr><td>Plan</td><td class="r">Demo</td></tr><tr><td>Kalan e-belge kontörü</td><td class="r num">44 / 50</td></tr><tr><td>Bu ay işlenen belge</td><td class="r num">214</td></tr><tr><td>Yenileme</td><td class="r num">01.12.2026</td></tr>
+  </tbody></table><div class="why" style="margin-top:10px">Fiyatlandırma sonra belirlenecek.</div></div>` : ''}`; };
+
+const mukellefler = [
+  ['Lezzet Durağı Kafe','İşletme defteri','Mizan',3,'Bugün 00:20','Selin K.'],
+  ['Deniz Otel A.Ş.','Bilanço','Mizan',41,'Bugün 00:20','Burak T.'],
+  ['Kuzey Catering','Bilanço','Başka entegratör',12,'Dün 23:50','Burak T.'],
+  ['Av. Elif Demir','Serbest meslek','e-SMM',0,'Bugün 00:20','Selin K.'],
+  ['Yılmaz Tuhafiye','Basit usul → DBS','Portal',6,'Dün 18:30','Zeynep A.'],
+];
+V.panel = () => { const s = param || 'Mükellefler'; return `
+  <div class="head"><div><h1>Mali Müşavir Paneli</h1><div class="sub">Selin Kaya SMMM'nin gördüğü ekran · tüm mükellefler tek yerde</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-toast="Excel şablonu indirilecek, toplu yükleme açılacak (demo).">Excel'den toplu ekle</button><button class="btn" data-toast="Luca'daki mükellef listesi ve hesap planları çekiliyor (demo).">Muhasebe programından al</button><button class="btn pri">+ Mükellef</button></div></div>
+  ${sekme('panel', ['Mükellefler','Dönem kontrol','Aktarım','AI onay ayarları','Ofis'], s)}
+  ${s==='Mükellefler' ? `
+  <div class="grid kpis" style="margin-bottom:14px"><div class="card kpi"><div class="l">Mükellef</div><div class="v num">48</div><div class="d sub">Sınır yok</div></div><div class="card kpi"><div class="l">Bekleyen belge</div><div class="v num">126</div></div><div class="card kpi"><div class="l">Aktarım hatası</div><div class="v num">2</div><div class="d down">Hesap planı çakışması</div></div><div class="card kpi"><div class="l">Bu ay işlenen belge</div><div class="v num">3.412</div></div></div>
+  <div class="card" style="padding:0"><div class="bulkbar"><span class="sub">Seçili mükellefler için toplu işlem</span><span style="flex:1"></span><button class="btn sm" data-toast="Seçili mükelleflerin firma bilgileri TÜRMOB KPS ile güncellendi (demo).">KPS ile güncelle</button><button class="btn sm pri" data-toast="5 mükellef için Kasım KDV ve gelir-gider raporu hazırlandı (demo).">Toplu rapor al</button></div>
+  <div class="tbl-wrap"><table><thead><tr><th></th><th>Mükellef</th><th>Defter</th><th>Belge kaynağı</th><th class="r">Bekleyen</th><th>Son aktarım</th><th>Sorumlu</th></tr></thead><tbody>
+    ${mukellefler.map((m,i)=>`<tr><td><input type="checkbox" checked aria-label="${esc(m[0])} seç"></td><td><b>${esc(m[0])}</b></td><td>${m[1]}</td><td>${m[2]}</td><td class="r num">${m[3]}</td><td class="num">${m[4]}</td><td>${m[5]}</td></tr>`).join('')}
+  </tbody></table></div></div>` : ''}
+  ${s==='Dönem kontrol' ? `
+  <div class="card" style="padding:0"><div class="tbl-wrap"><table><thead><tr><th>Mükellef</th><th>Eylül</th><th>Ekim</th><th>Kasım</th></tr></thead><tbody>
+    ${mukellefler.map((m,i)=>`<tr><td>${esc(m[0])}</td><td><span class="pill p-ink">Kilitli</span></td><td><span class="pill p-ink">Kilitli</span></td><td>${m[3]?`<span class="pill p-warn">${m[3]} belge bekliyor</span>`:'<span class="pill p-ok">Hazır</span>'}</td></tr>`).join('')}
+  </tbody></table></div></div>
+  <div class="why" style="margin-top:10px">Bir dönemi açmak gerekirse gerekçe yazılır ve denetim kayıtlarına geçer.</div>` : ''}
+  ${s==='Aktarım' ? `
+  <div class="grid two">
+    <div class="card"><h2>Muhasebe programına aktarım</h2>
+      <div class="form"><div class="fld"><label for="hp">Hedef program</label><select id="hp" class="inp"><option>Luca</option><option>Zirve</option><option>Logo</option><option>Mikro</option><option>ETA</option><option>Defter Beyan Sistemi</option></select></div></div>
+      <div style="margin-top:8px">${anahtar([['Aynı günün faturalarını tek fişte aktar',true],['Aktarım öncesi hesap planı çakışma kontrolü',true],['Onaylanan banka hareketlerini de aktar',true]],'ak')}</div>
+    </div>
+    <div class="card"><h2>Hesap planı çakışmaları <span class="pill p-warn">2</span></h2>
+      <table><tbody><tr><td class="num">770.01.014</td><td class="sub">Luca'da yok (Deniz Otel)</td></tr><tr><td class="num">153.02</td><td class="sub">Adı farklı (Kuzey Catering)</td></tr></tbody></table>
+      <div class="formbar"><button class="btn sm" data-toast="Hesap planı Luca'dan yeniden çekildi (demo).">Programdan güncelle</button></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px;padding:0"><div class="tbl-wrap"><table><thead><tr><th>Zaman</th><th>Mükellef</th><th>Hedef</th><th class="r">Kayıt</th><th>Sonuç</th><th></th></tr></thead><tbody>
+    <tr><td class="num">Bugün 00:20</td><td>Lezzet Durağı Kafe</td><td>Luca</td><td class="r num">63</td><td><span class="pill p-ok">Başarılı</span></td><td></td></tr>
+    <tr><td class="num">Bugün 00:20</td><td>Deniz Otel A.Ş.</td><td>Luca</td><td class="r num">118</td><td><span class="pill p-bad">1 hata</span> <span class="sub">hesap 770.01.014</span></td><td><button class="btn sm" data-toast="Hata düzeltildi, kayıt yeniden aktarıldı (demo).">Yeniden aktar</button></td></tr>
+    <tr><td class="num">Dün 18:30</td><td>Yılmaz Tuhafiye</td><td>Defter Beyan Sistemi</td><td class="r num">27</td><td><span class="pill p-ok">Başarılı</span> <span class="sub">kayıt türleri senkron</span></td><td></td></tr>
+  </tbody></table></div></div>` : ''}
+  ${s==='AI onay ayarları' ? `
+  <div class="why" style="margin-bottom:10px">Limitin altındaki, anormallik görülmeyen faturaları asistan senin yerine onaylar. Anormallik: yeni tedarikçi, alışılmadık tutar, KDV oranı uyumsuzluğu, mükerrer şüphesi. Her otomatik onay "AI onay raporu"nda görünür.</div>
+  <div class="card" style="padding:0"><div class="tbl-wrap"><table><thead><tr><th>Mükellef</th><th class="r">Alış limiti</th><th class="r">Satış limiti</th><th>Otomatik onay</th><th class="r">Bu ay onaylanan</th></tr></thead><tbody>
+    <tr><td>Lezzet Durağı Kafe</td><td class="r num">5.000 ₺</td><td class="r num">—</td><td><input type="checkbox" checked aria-label="Otomatik onay"></td><td class="r num">41</td></tr>
+    <tr><td>Deniz Otel A.Ş.</td><td class="r num">10.000 ₺</td><td class="r num">10.000 ₺</td><td><input type="checkbox" checked aria-label="Otomatik onay"></td><td class="r num">212</td></tr>
+    <tr><td>Kuzey Catering</td><td class="r num">—</td><td class="r num">—</td><td><input type="checkbox" aria-label="Otomatik onay"></td><td class="r num">0</td></tr>
+  </tbody></table></div></div>` : ''}
+  ${s==='Ofis' ? `
+  <div class="grid two">
+    <div class="card"><h2>Çalışanlar ve atanan mükellefler</h2><table><tbody>
+      <tr><td>Selin Kaya SMMM</td><td class="sub">Yönetici · tüm mükellefler</td></tr>
+      <tr><td>Burak T.</td><td class="sub">Muhasebe · 18 mükellef</td></tr>
+      <tr><td>Zeynep A.</td><td class="sub">Muhasebe · 22 mükellef · Moda şubesi</td></tr>
+    </tbody></table><div class="formbar"><button class="btn sm">+ Çalışan</button><button class="btn sm">Toplu ata</button></div></div>
+    <div class="card"><h2>Belge kanalları (bu ay)</h2><table><tbody>
+      <tr><td>Gece e-Fatura çekimi</td><td class="r num">2.140</td></tr><tr><td>WhatsApp</td><td class="r num">612</td></tr><tr><td>Belge e-postası</td><td class="r num">388</td></tr><tr><td>QR / mobil uygulama</td><td class="r num">272</td></tr>
+    </tbody></table></div>
+  </div>` : ''}`; };
+
+V.bildirimler = () => `
+  <div class="head"><div><h1>Bildirimler</h1><div class="sub">İşlem sonuçları, hatalar, mevzuat ve ürün güncellemeleri</div></div><button class="btn" data-toast="Tümü okundu olarak işaretlendi.">Tümünü okundu say</button></div>
+  <div class="card" style="padding:0"><div class="tbl-wrap"><table><tbody>
+    <tr><td class="num">00:20</td><td><span class="pill p-ok">Aktarım</span></td><td style="white-space:normal">Kasım kayıtlarından 63'ü mali müşavirin programına aktarıldı.</td></tr>
+    <tr><td class="num">00:12</td><td><span class="pill p-ink">e-Fatura</span></td><td style="white-space:normal">Gece çekiminde 2 yeni gelen fatura bulundu.</td></tr>
+    <tr><td class="num">Dün</td><td><span class="pill p-warn">Belge</span></td><td style="white-space:normal">1 fiş okunamadı, WhatsApp'tan yenisi istendi.</td></tr>
+    <tr><td class="num">Dün</td><td><span class="pill p-warn">Süre</span></td><td style="white-space:normal">25.11 irsaliyesinin faturası 02.12'ye kadar kesilmeli.</td></tr>
+    <tr><td class="num">24.11</td><td><span class="pill p-ai">Mevzuat</span></td><td style="white-space:normal">UBL-TR kod listesi güncellendi, kural tablosu kendiliğinden yenilendi.</td></tr>
+    <tr><td class="num">20.11</td><td><span class="pill p-ink">Ürün</span></td><td style="white-space:normal">Yeni: banka virmanları artık otomatik eşleşiyor.</td></tr>
+  </tbody></table></div></div>`;
 
 /* ---------- render & olaylar ---------- */
 function render(){
   const fn = V[cur] || V.ana; $('#view').innerHTML = fn();
   if(cur==='giderler'){
-    const d=$('#drop'); ['dragenter','dragover'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.add('over')}));
+    const d=$('#drop'); if(d){ ['dragenter','dragover'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.add('over')}));
     ['dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.remove('over'); if(ev==='drop') tara();}));
     $('#ornek').onclick=tara; $('#dosya').onchange=tara;
-    if(tarandi){ tarandi=false; tara(); }
+    if(tarandi){ tarandi=false; tara(); } }
   }
 }
 document.addEventListener('click', e=>{
@@ -512,6 +804,9 @@ document.addEventListener('click', e=>{
   if(t.id==='elle'){ toast('Demo: elle gider formu açılacak.'); }
   if(t.dataset.onay!==undefined){ const h=banka[+t.dataset.onay]; h.durum='eslesti'; toast('Eşleştirildi: '+h.eslesme); render(); }
   if(t.dataset.toast){ toast(t.dataset.toast); }
+  if(t.id==='hepsi'){ document.querySelectorAll('.osec').forEach(c=>c.checked=t.checked); }
+  if(t.id==='bulk-onay'){ const sec=[...document.querySelectorAll('.osec:checked')].map(c=>c.dataset.oid); if(!sec.length){ toast('Önce belge seç.'); return; } onaylar=onaylar.filter(o=>!sec.includes(o.id)); toast(sec.length+' belge onaylandı ve deftere işlendi.'); render(); drawMenu(); }
+  if(t.dataset.cop!==undefined){ const c=copKutusu.splice(+t.dataset.cop,1)[0]; toast('Geri alındı: '+c.ne); render(); }
   if(t.dataset.ans){ const [id,msg]=t.dataset.ans.split('|'); const el=document.getElementById(id); if(el){ el.innerHTML='<p><span class="pill p-ok">Tamam</span> '+esc(msg)+'</p>'; } if(id==='ask1'){ banka[4].durum='eslesti'; banka[4].eslesme='Kullanıcı cevabına göre kaydedildi'; } if(id==='ask2'){ banka[0].durum='eslesti'; } }
   if(t.dataset.ai){ openAI(); runAI(t.dataset.ai); }
 });
@@ -548,13 +843,14 @@ const answers = {
   kar(){ return `Kasım'da şu ana kadar KDV hariç <b class="num">${TL0(ozet().satis)}</b> satış, <b class="num">${TL0(ozet().gider)}</b> gider var. Brüt kâr yaklaşık <b class="num">${TL0(ozet().satis-ozet().gider)}</b>. Ekim'e göre satış %12 fazla, en büyük artış Deniz Otel'den.<div class="acts"><button class="btn sm" data-go="raporlar">Raporlar</button></div>`; },
   mevzuat(){ return `Takip ettiğim değişiklik: 1 Ocak 2027'den itibaren e-Arşiv kapsamı genişliyor. Senin için değişen bir şey yok, zaten e-Fatura mükellefisin. Kira ödemelerinde stopaj oranı aynı kaldı.<span class="src">Kaynak: GİB duyuruları · mali müşavirin bilgilendirildi</span>`; },
   'fatura-aciklama'(){ return `Bu fatura için sorabileceklerin: "Ödendi mi?", "Ne zaman ödenir?", "Benzer faturaları göster". Örneğin Deniz Otel genelde vadeden 3 gün önce ödüyor.`; },
+  yardim(t){ return `Kısaca: <b>Giderler ve Fişler → Belge yükle</b> ekranındaki QR kodu telefon kamerasıyla okut, Z raporunun fotoğrafını çek. Ben KDV oranlarına göre ayırıp <b>Onay bekleyen</b> sekmesine koyarım, sen toplu onaylarsın. İstersen WhatsApp'a da gönderebilirsin.<div class="acts"><button class="btn sm" data-go="giderler">Ekrana git</button></div><span class="src">Ürün yardımı · 7/24</span>`; },
   bilinmez(t){ return `Bunu demoda henüz yapamıyorum: "${esc(t)}". Gerçek sürümde kayıtlarına bakıp cevap vereceğim. Şunları deneyebilirsin: KDV, kim borçlu, fatura kes, kâr, mevzuat.`; },
 };
-function route(t){ const s=t.toLocaleLowerCase('tr'); if(/kdv|vergi öde/.test(s)) return 'kdv'; if(/borç|borc|alacak|kim bana/.test(s)) return 'borclu'; if(/hatırlat|hatirlat/.test(s)) return 'hatirlatma'; if(/fatura kes|faturası kes|fatura yaz|fatura oluştur/.test(s)) return 'fatura'; if(/kâr|kar |kazan|ciro|satış/.test(s)) return 'kar'; if(/mevzuat|tebliğ|kanun|yasa/.test(s)) return 'mevzuat'; return 'bilinmez'; }
+function route(t){ const s=t.toLocaleLowerCase('tr'); if(/nasıl|nereden|nerede|yardım/.test(s)) return 'yardim'; if(/kdv|vergi öde/.test(s)) return 'kdv'; if(/borç|borc|alacak|kim bana/.test(s)) return 'borclu'; if(/hatırlat|hatirlat/.test(s)) return 'hatirlatma'; if(/fatura kes|faturası kes|fatura yaz|fatura oluştur/.test(s)) return 'fatura'; if(/kâr|kar |kazan|ciro|satış/.test(s)) return 'kar'; if(/mevzuat|tebliğ|kanun|yasa/.test(s)) return 'mevzuat'; return 'bilinmez'; }
 function ask(t){ msg('me', esc(t)); const k=route(t); think(()=>msg('bot', answers[k](t))); }
 function runAI(k){ const q={kdv:'Bu ay ne kadar KDV ödeyeceğim?',borclu:'Kim bana borçlu?',hatirlatma:'Yıldız Organizasyon\'a hatırlatma hazırla',kar:'Bu ay ne kadar kazandım?','fatura-aciklama':'Bu fatura hakkında ne sorabilirim?'}[k]||k; msg('me',esc(q)); think(()=>msg('bot',answers[k]?answers[k](q):answers.bilinmez(q))); }
 $('#composer').addEventListener('submit', e=>{ e.preventDefault(); const v=$('#ai-in').value.trim(); if(!v) return; $('#ai-in').value=''; ask(v); });
-const chipList=['Bu ay ne kadar KDV ödeyeceğim?','Kim bana borçlu?','Ahmet Yılmaz\'a 5.000 TL fatura kes','Bu ay ne kadar kazandım?','Mevzuatta yeni bir şey var mı?'];
+const chipList=['Bu ay ne kadar KDV ödeyeceğim?','Kim bana borçlu?','Ahmet Yılmaz\'a 5.000 TL fatura kes','Bu ay ne kadar kazandım?','Mevzuatta yeni bir şey var mı?','Z raporunu nasıl yüklerim?'];
 $('#chips').innerHTML=chipList.map(c=>`<button type="button">${esc(c)}</button>`).join('');
 $('#chips').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) ask(b.textContent); });
 msg('bot', `Merhaba Mert Bey. Dün gece 3 e-fatura aldım ve kaydettim. Banka ekstresindeki 6 hareketin 4'ünü eşleştirdim, 2'si için Ana Sayfa'da sana bir soru bıraktım.<span class="src">Sağdaki önerilere tıkla ya da kendi sorunu yaz.</span>`);

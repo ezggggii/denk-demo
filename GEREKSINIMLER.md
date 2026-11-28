@@ -1,0 +1,139 @@
+# Mizan: Gereksinimler ve Kararlar
+
+Bu dosya, demoda ve rehberde verilen her kararın ve eklenen her özelliğin kaydıdır. Asıl hedef çalışan, satılabilir bir programdır; demo yalnızca ekranları gösterir. "Programa çevir" dendiğinde inşa bu dosyadan başlar. Her demo değişikliğinde bu dosya da güncellenir.
+
+İlgili belgeler:
+- Muhasebe Altyapı Rehberi (mevzuat, rakip karşılaştırması, altyapı, yol haritası, araştırma kuyruğu): https://claude.ai/artifact/KcSY1ErR68HxGMHW7JiHuC
+- Ürün tanımı: https://claude.ai/artifact/LGxEPcBftmUT4vLCshfXS7
+- Rakip araştırması panosu: https://claude.ai/artifact/H8rWdw6jFCH3TCStipWjpL
+- Canlı demo: https://darling-unicorn-dc9e45.netlify.app
+
+## 1. Kararlar (tarih sırasıyla)
+
+| Tarih | Karar |
+| --- | --- |
+| 2026-11-28 | Ana ürün bilgisayara kurulan masaüstü programı. WhatsApp ve mobil yalnızca ek belge kanalı. |
+| 2026-11-28 | Arayüz Logo, Paraşüt, Luca gibi alışılmış programlardan çok sapmayacak. Menü isimleri tanıdık kalacak (Faturalar, Cari Hesaplar, Kasa ve Banka, Stok, Raporlar). |
+| 2026-11-28 | Program kolay olacak ama basit olmayacak: her şeyi sunacak, karışık olmayacak. Ayrıntılar ekran içi sekmelerde durur. |
+| 2026-11-28 | Arayüz varsayılan açık (beyaz). Koyu mod yalnızca kullanıcı düğmeye basınca, seçim hatırlanır. |
+| 2026-11-28 | Vergi ve yasal doğruluk en yüksek öncelik. Hiçbir oran, sınır veya kod koda gömülmez; yürürlük tarihli kural tablolarında durur. |
+| 2026-11-28 | Önce yapay zekâsız, mevzuata uygun defter çekirdeği; AI bunun üstünde öneri katmanı. AI hiçbir kaydı onaysız kesinleştirmez (mali müşavirin verdiği limit içindeki otomatik onay hariç). |
+| 2026-11-28 | Mihsap'ın listelediği 70 özelliğin ve 3 hesaplayıcının tamamı programda olacak (bkz. bölüm 4). |
+| 2026-11-28 | Fiyatlandırma en sona bırakıldı. |
+| 2026-11-28 | Asıl hedef çalışan program; demo bir ara adım. |
+
+## 2. Mimari ilkeler (programa çevirirken uyulacak)
+
+1. Tek, çift taraflı yevmiye defteri. Her belge bir fiş üretir, borç = alacak değilse kayıt reddedilir.
+2. Kesinleşmiş kayıt silinmez; ters kayıtla düzeltilir. Çöp kutusu yalnızca taslaklar içindir.
+3. Dönem kilidi: ay, beyanname ve e-Defter beratı sonrası kilit; açmak yalnızca mali müşavir rolüyle ve gerekçeyle.
+4. Para tutarı kuruş cinsinden tam sayı veya decimal; kayan nokta yok. Yuvarlama kuralı UBL-TR'ye göre sabit.
+5. Dövizli kayıtta işlem günü TCMB kuru ve TL karşılığı saklanır; dönem sonu değerleme ayrı fiş.
+6. Kural motoru: KDV, tevkifat, stopaj, had ve tutarlar, gider kısıtlamaları yürürlük tarihli tablolardan okunur.
+7. Denetim izi: kim, ne zaman, neyi; AI önerisi mi elle mi; güven skoru. Kayıtlar zincirleme hash ile bağlı.
+8. Roller: işletme sahibi, çalışan (kasiyer vb.), mali müşavir, salt okunur. Kullanıcı sayısı sınırsız.
+9. KVKK: kişisel veriler şifreli, sunucular Türkiye'de, AI'a giden veride gereksiz kişisel bilgi maskelenir.
+10. Yedek: saatlik yerel, gecelik bulut, 10 yıl saklama, aylık geri yükleme testi.
+11. Masaüstü çevrimdışı çalışır (yerel veritabanı), bulutla eşitlenir. Belge numarası ve yevmiye sırası bulutta kesinleşir.
+12. e-Belge gönderimi tek bir entegratör adaptöründen geçer; tekrar denenebilir, çift gönderim olmaz. Birden fazla entegratörden fatura çekilebilir.
+13. Program ve kural tabloları ayrı güncellenir.
+14. Her sürüm, mali müşavirin hazırladığı örnek işlem setinden kuruşu kuruşuna geçmeden yayına çıkmaz.
+
+## 3. Ekranlar ve özellikler (demodaki karşılığıyla)
+
+### Ana Sayfa
+- Aylık satış, gider, tahsil edilecek, tahmini KDV kartları
+- Asistanın soruları (emin olamadığı kayıtlar)
+- Geciken tahsilat ve hatırlatma taslağı
+- Son işlemler, 30 günlük nakit tahmini
+
+### Faturalar
+- Satış ve alış faturaları tek listede, e-Fatura / e-Arşiv
+- Yeni fatura formu (F2), asistanın doldurduğu alanlar mor
+- Fatura detaylarını düzenleme
+
+### Giderler ve Fişler
+- Belge yükle: fiş, fatura, Z raporu, dekont, ekstre; JPG, PNG, PDF, XML, HTML, Excel; belge türünü otomatik tanıma
+- Belge gönderme yolları: QR kodla telefondan, özel belge e-postası, WhatsApp, izlenen klasör, gece e-Fatura çekimi
+- Onay bekleyen: fişler dahil toplu onay, mükerrer belge uyarısı (aynı VKN + belge no), kullandıkça öğrenen öneriler
+- İşlem durumu: okunan, okunamayan, kanal bazında sayılar
+- Diğer belgeler: sözleşme, bildirge, levha; asistan özeti; müşavirle paylaşım
+- Şablonlar: akaryakıt (binek araç gider kısıtlaması), mutfak malzemesi, kira (stopaj), faturalar
+- Çöp kutusu: yalnız taslaklar, geri alma
+
+### Cari Hesaplar
+- Müşteri / tedarikçi, bakiye, ekstre, Excel'den içe aktarma
+
+### Kasa ve Banka
+- Hareketler: ekstre veya açık bankacılık, otomatik eşleştirme, toplu muhasebeleştirme, kayıt gerektirmeyenleri yok sayma
+- Banka masrafı / komisyonu ana tutardan ayrı satır
+- Virmanlar: iki ucu eşleştirme, dövizli virmanda TCMB kuru ve kur farkı
+- Kurallar: banka açıklamasına göre hesap eşleştirme
+- Hesaplar: fiş serisi ve numara yönetimi, döviz hesapları
+
+### Stok
+- Ürün, birim, mevcut, kritik seviye; satış faturasıyla stok düşümü; gelen e-faturadan stok girişi
+
+### Raporlar
+- Gelir-gider grafiği, KDV özeti
+- Dijital denetim: sıra no atlaması, alış-satış ve KDV oranı kontrolü, tevkifat kontrolü, 7 gün fatura süresi, mükerrer belge
+- Dönem kontrol: dönem kilit durumu
+- Muhasebe: gelir tablosu, bilanço, mizan, yevmiye ve kebir
+- Vergi: KDV indirim listesi, tevkifatlı satışlar, Ba-Bs özeti, fatura bilgileri listesi
+- Cari, stok, nakit: yaşlandırma, ürün bazında satış, nakit akış
+- Kontrol: AI onay raporu, belge ve banka istatistikleri, denetim kayıtları
+- Hesaplayıcılar: gelir vergisi, finansman gider kısıtlaması, binek otomobil gider kısıtlaması
+
+### e-Belgeler
+- Gönderilen / gelen, kontör
+- Gelen faturaları toplu kabul, satırları stok kartlarıyla eşleştirip stoğa işleme, yeni stok kartı önerisi
+- Otomatik çekim: her gece, son 10 gün, GİB portalı e-Arşiv dahil
+- Entegratör bağlantıları: e-Fatura, e-Arşiv, e-İrsaliye, e-SMM, e-Müstahsil; birden fazla entegratör
+
+### Mali Müşavirim (işletme tarafı)
+- Müşavirin istedikleri, aktarım durumu, mesaj
+
+### Müşavir Paneli (mali müşavir tarafı)
+- Mükellefler: sınırsız mükellef, Excel'den toplu ekleme, muhasebe programından senkronizasyon, TÜRMOB KPS ile güncelleme, toplu rapor
+- Dönem kontrol: mükellef × ay durum tablosu
+- Aktarım: Luca, Zirve, Logo, Mikro, ETA, Defter Beyan Sistemi; aynı günün faturalarını tek fiş; hesap planı çakışma kontrolü; yeniden aktarım
+- AI onay ayarları: mükellef bazında alış / satış limiti, anormallik kontrolü
+- Ofis: çalışanlar ve mükellef ataması, şube, belge kanalı istatistikleri
+
+### Ayarlar
+- Firma: VKN ile otomatik doldurma (GİB / TÜRMOB KPS), NACE kodu, defter türü, e-belge durumu
+- Şubeler, Kullanıcılar ve roller, Varsayılan hesaplar (Tekdüzen Hesap Planı)
+- Asistan yetkileri: otomatik kayıt eşiği, limitli otomatik onay, süre ve mevzuat uyarıları
+- Güvenlik: şifreleme, Türkiye'de sunucu, yedek, geri yükleme testi, güvenlik testi, KVKK, iki adımlı giriş, denetim kayıtları
+- Bağlantılar: entegratör, banka, muhasebe programı, DBS, API anahtarı, MCP, Excel
+- Uygulamalar: Mizan Cep (iOS, Android), web, masaüstü; bağlı cihazlar
+- Abonelik: plan, kontör, yenileme (fiyat sonra)
+
+### Genel
+- Başlıkta bildirim zili ve Bildirimler ekranı (aktarım, e-fatura, belge, süre, mevzuat, ürün)
+- Asistan paneli: veriyle sohbet, rapor, fatura kesme, hatırlatma, mevzuat, ürün yardımı ("nasıl" soruları)
+
+## 4. Mihsap özellik eşlemesi
+
+Mihsap'ın 70 özelliği ve 3 hesaplayıcısının her birinin demodaki yeri ve programa giriş fazı rehberin "Mihsap karşılaştırması" sekmesinde: https://claude.ai/artifact/KcSY1ErR68HxGMHW7JiHuC#b0797923-0656
+
+## 5. Mevzuattan gelen zorunluluklar (özet, ayrıntı rehberde)
+
+- Fatura teslimden itibaren 7 gün içinde; irsaliyesi olup faturası olmayan teslim için uyarı
+- 2026 fatura düzenleme sınırı 12.000 TL; doğrudan gider sınırı 12.000 TL; şüpheli alacak 25.000 TL
+- Bilanço esası sınırları (2026): alış 2.500.000 TL, satış 3.500.000 TL
+- Saklama: VUK 5 yıl, TTK ve SGK 10 yıl
+- e-Fatura / e-Arşiv: kâğıt fatura modülü yok; 01.01.2027 e-belge genişlemesi teyit edilecek
+- e-İrsaliye, NACE'ye göre KDV oranı kontrolü ve 555 kodu, UBL-TR 1.2.1 güncellemeleri
+- e-Defter berat takvimi ve süre uzatmaları, Defter Beyan Sistemi geçişleri
+- KDV tevkifat tablosu (güncel metinle teyit edilecek)
+
+Tüm rakamlar ikincil kaynaktan; programa girmeden önce resmî metinle ve bir SMMM ile doğrulanacak (rehberdeki araştırma kuyruğu).
+
+## 6. Açık konular
+
+- Fiyat modeli (en sona bırakıldı)
+- Mali müşavir tarafının ilk sürümdeki kapsamı
+- Bordro kapsamda mı
+- Seçilecek özel entegratör
+- Kalıcı ürün adı ("Mizan" geçici)
