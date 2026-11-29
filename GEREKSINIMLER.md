@@ -24,6 +24,7 @@ Bu dosya, demoda ve rehberde verilen her kararın ve eklenen her özelliğin kay
 | 2026-11-29 | Programın kodu ayrı repoda: ezggggii/nizam. Demo bu repoda kalır. |
 | 2026-11-29 | Teknoloji: her katmanda TypeScript; masaüstü Tauri; bilgisayarda SQLite, bulutta PostgreSQL. |
 | 2026-11-29 | Ürün adı şimdilik **Nizam** (eski çalışma adı Mizan). Ad sonra değişebilir; kodda tek bir sabitten okunur. Aday listesi: Denkay, Sayman, Çetele, Hazinedar, Defteray. Elenenler: Defterdar (aynı adlı şirket aracı), Katip (Katip 2005 ön muhasebe programı), Kese (eKese). Kesinleşmeden TÜRKPATENT sorgusu yapılacak. |
+| 2026-11-29 | Mali müşavir kontrolü: kapsamlı resmî inceleme bir kez, altyapı ve arayüz bitince yapılır. Süreç içinde kullanıcının tanıdığı muhasebecilere takılınan noktalar sorulur. Kurallar resmî kaynaktan (Resmî Gazete, GİB) alınır ve kaynağı yazılır; Resmî Gazete ve GİB duyuruları otomatik takip edilir; e-Fatura GİB doğrulama dosyalarıyla otomatik kontrol edilir. Sistem şüpheli kuralları işaretler, insan onaylar. |
 | 2026-11-29 | Altyapıya defter çekirdeğiyle başlandı (Faz 1): para, hesap planı, kural tablosu, yevmiye, ters kayıt, dönem kilidi, denetim izi, mizan. |
 
 ## 2. Mimari ilkeler (programa çevirirken uyulacak)
@@ -41,7 +42,7 @@ Bu dosya, demoda ve rehberde verilen her kararın ve eklenen her özelliğin kay
 11. Masaüstü çevrimdışı çalışır (yerel veritabanı), bulutla eşitlenir. Belge numarası ve yevmiye sırası bulutta kesinleşir.
 12. e-Belge gönderimi tek bir entegratör adaptöründen geçer; tekrar denenebilir, çift gönderim olmaz. Birden fazla entegratörden fatura çekilebilir.
 13. Program ve kural tabloları ayrı güncellenir.
-14. Her sürüm, mali müşavirin hazırladığı örnek işlem setinden kuruşu kuruşuna geçmeden yayına çıkmaz.
+14. İlk yayından önce mali müşavir kapsamlı inceleme yapar; sonraki her sürüm, onun hazırladığı örnek işlem setinden kuruşu kuruşuna geçmeden yayına çıkmaz.
 
 ## 3. Ekranlar ve özellikler (demodaki karşılığıyla)
 
@@ -141,4 +142,4 @@ Tüm rakamlar ikincil kaynaktan; programa girmeden önce resmî metinle ve bir S
 - Bordro kapsamda mı
 - Seçilecek özel entegratör
 - Kalıcı ürün adı ("Nizam" şimdilik; TÜRKPATENT ve alan adı kontrolü bekliyor)
-- Danışman SMMM bulunması (kuralların doğrulanması ve örnek işlem seti)
+- Final inceleme için SMMM ve örnek işlem seti (altyapı ve arayüz bitince); erken danışma kullanıcının tanıdığı muhasebecilerle
