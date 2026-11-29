@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mizan Program Demosu</title>
-<meta name="description" content="Mizan: AI destekli masaüstü muhasebe programının tıklanabilir demosu.">
+<title>Nizam Program Demosu</title>
+<meta name="description" content="Nizam: AI destekli masaüstü muhasebe programının tıklanabilir demosu.">
 <style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}.tg{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
 .tg small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .bulkbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--line)}
@@ -188,11 +188,11 @@ td.r,th.r{text-align:right}
 
 </head>
 <body>
-<div class="demo-note"><span class="chip">Demo</span> <span><b>Mizan</b> (çalışma adı) masaüstü programının tıklanabilir taslağı. Tüm firmalar ve rakamlar örnek. Menüleri gez, sağdaki asistana soru sor, Giderler ekranında örnek fişi yükle.</span></div>
+<div class="demo-note"><span class="chip">Demo</span> <span><b>Nizam</b> (çalışma adı) masaüstü programının tıklanabilir taslağı. Tüm firmalar ve rakamlar örnek. Menüleri gez, sağdaki asistana soru sor, Giderler ekranında örnek fişi yükle.</span></div>
 
-<div class="win" role="application" aria-label="Mizan demo">
+<div class="win" role="application" aria-label="Nizam demo">
   <div class="titlebar">
-    <span class="brand"><span class="logo">M</span> Mizan</span>
+    <span class="brand"><span class="logo">N</span> Nizam</span>
     <span class="company">Lezzet Durağı Kafe · Kadıköy</span>
     <span class="sp"></span>
     <span class="sync"><span class="dot"></span> Eşitlendi · Mali müşavir: Selin Kaya SMMM</span>
@@ -225,8 +225,8 @@ td.r,th.r{text-align:right}
 
 <script>
 (function(){var r=document.documentElement,b=document.getElementById('themeBtn');
-function set(t){r.setAttribute('data-theme',t);var d=t==='dark';b.setAttribute('aria-pressed',d);document.getElementById('themeIco').textContent=d?'☀':'☾';document.getElementById('themeTxt').textContent=d?'Açık mod':'Koyu mod';try{localStorage.setItem('mizan-theme',t)}catch(e){}}
-var t='light';try{t=localStorage.getItem('mizan-theme')||'light'}catch(e){}
+function set(t){r.setAttribute('data-theme',t);var d=t==='dark';b.setAttribute('aria-pressed',d);document.getElementById('themeIco').textContent=d?'☀':'☾';document.getElementById('themeTxt').textContent=d?'Açık mod':'Koyu mod';try{localStorage.setItem('nizam-theme',t)}catch(e){}}
+var t='light';try{t=localStorage.getItem('nizam-theme')||'light'}catch(e){}
 set(t);b.addEventListener('click',function(){set(r.getAttribute('data-theme')==='dark'?'light':'dark')});})();
 </script>
 <script>
@@ -426,7 +426,7 @@ V.giderler = () => { const s = param || 'Belge yükle'; const bekleyen = onaylar
     <div class="card"><h2>Belge gönderme yolları</h2>
       <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">${qr()}<div class="sub" style="flex:1;min-width:160px;line-height:1.55"><b style="color:var(--fg)">Telefondan yükle</b><br>Kamerayla QR kodu okut, fişin fotoğrafını çek. Uygulama gerekmez.</div></div>
       <table style="margin-top:12px"><tbody>
-        <tr><td>Belge e-postası</td><td class="r num" style="white-space:normal">lezzetduragi@belge.mizan.app</td></tr>
+        <tr><td>Belge e-postası</td><td class="r num" style="white-space:normal">lezzetduragi@belge.nizam.app</td></tr>
         <tr><td>WhatsApp</td><td class="r num">0850 ••• 00 00</td></tr>
         <tr><td>İzlenen klasör</td><td class="r num">C:\\Users\\Mert\\Downloads</td></tr>
         <tr><td>Gelen e-Faturalar</td><td class="r">Her gece otomatik</td></tr>
@@ -653,8 +653,8 @@ V.ayarlar = () => { const s = param || 'Firma'; return `
   </div><div class="why" style="margin-top:10px">NACE kodu faturadaki KDV oranının kontrolünde kullanılır. Defter türü değişirse (örneğin bilanço sınırı aşılırsa) seni önceden uyarırım.</div></div>` : ''}
   ${s==='Şubeler' ? `
   <div class="card" style="padding:0"><div class="bulkbar"><span class="sub">Her şubenin kendi kasası, belge e-postası ve çalışanları olur; raporlar şube bazında da alınır.</span><span style="flex:1"></span><button class="btn sm pri">+ Şube</button></div><div class="tbl-wrap"><table><thead><tr><th>Şube</th><th>Adres</th><th>Belge e-postası</th><th>Çalışan</th><th>Durum</th></tr></thead><tbody>
-    <tr><td>Kadıköy (merkez)</td><td>Caferağa Mah., Kadıköy</td><td class="num">lezzetduragi@belge.mizan.app</td><td>2</td><td><span class="pill p-ok">Aktif</span></td></tr>
-    <tr><td>Moda</td><td>Moda Cad., Kadıköy</td><td class="num">lezzetduragi.moda@belge.mizan.app</td><td>1</td><td><span class="pill p-ok">Aktif</span></td></tr>
+    <tr><td>Kadıköy (merkez)</td><td>Caferağa Mah., Kadıköy</td><td class="num">lezzetduragi@belge.nizam.app</td><td>2</td><td><span class="pill p-ok">Aktif</span></td></tr>
+    <tr><td>Moda</td><td>Moda Cad., Kadıköy</td><td class="num">lezzetduragi.moda@belge.nizam.app</td><td>1</td><td><span class="pill p-ok">Aktif</span></td></tr>
   </tbody></table></div></div>` : ''}
   ${s==='Kullanıcılar' ? `
   <div class="card" style="padding:0"><div class="bulkbar"><span class="sub">Kullanıcı sayısı sınırsız. Herkes yalnızca yetkisi olan ekranları görür.</span><span style="flex:1"></span><button class="btn sm pri">+ Kullanıcı davet et</button></div><div class="tbl-wrap"><table><thead><tr><th>Kişi</th><th>Rol</th><th>Görebildikleri</th><th>Durum</th></tr></thead><tbody>
@@ -705,7 +705,7 @@ V.ayarlar = () => { const s = param || 'Firma'; return `
   </tbody></table></div></div>` : ''}
   ${s==='Uygulamalar' ? `
   <div class="grid two">
-    <div class="card"><h2>Mizan Cep (telefon ve tablet)</h2><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">${qr()}<div class="sub" style="flex:1;min-width:160px;line-height:1.55">iPhone ve Android. Fiş çek, fatura kes, bakiyeni gör, asistana sor. Mali müşavirinden gelen istekler bildirim olarak düşer.</div></div></div>
+    <div class="card"><h2>Nizam Cep (telefon ve tablet)</h2><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">${qr()}<div class="sub" style="flex:1;min-width:160px;line-height:1.55">iPhone ve Android. Fiş çek, fatura kes, bakiyeni gör, asistana sor. Mali müşavirinden gelen istekler bildirim olarak düşer.</div></div></div>
     <div class="card"><h2>Bağlı cihazlar</h2><table><tbody>
       <tr><td>Bu bilgisayar (masaüstü)</td><td class="r"><span class="pill p-ok">Eşitlendi</span></td></tr>
       <tr><td>Mert'in telefonu</td><td class="r sub">Dün 23:10</td></tr>
@@ -718,8 +718,8 @@ V.ayarlar = () => { const s = param || 'Firma'; return `
   </tbody></table><div class="why" style="margin-top:10px">Fiyatlandırma sonra belirlenecek.</div></div>` : ''}`; };
 
 const mukellefler = [
-  ['Lezzet Durağı Kafe','İşletme defteri','Mizan',3,'Bugün 00:20','Selin K.'],
-  ['Deniz Otel A.Ş.','Bilanço','Mizan',41,'Bugün 00:20','Burak T.'],
+  ['Lezzet Durağı Kafe','İşletme defteri','Nizam',3,'Bugün 00:20','Selin K.'],
+  ['Deniz Otel A.Ş.','Bilanço','Nizam',41,'Bugün 00:20','Burak T.'],
   ['Kuzey Catering','Bilanço','Başka entegratör',12,'Dün 23:50','Burak T.'],
   ['Av. Elif Demir','Serbest meslek','e-SMM',0,'Bugün 00:20','Selin K.'],
   ['Yılmaz Tuhafiye','Basit usul → DBS','Portal',6,'Dün 18:30','Zeynep A.'],

@@ -1,4 +1,4 @@
-# Mizan: Gereksinimler ve Kararlar
+# Nizam: Gereksinimler ve Kararlar
 
 Bu dosya, demoda ve rehberde verilen her kararın ve eklenen her özelliğin kaydıdır. Asıl hedef çalışan, satılabilir bir programdır; demo yalnızca ekranları gösterir. "Programa çevir" dendiğinde inşa bu dosyadan başlar. Her demo değişikliğinde bu dosya da güncellenir.
 
@@ -21,8 +21,9 @@ Bu dosya, demoda ve rehberde verilen her kararın ve eklenen her özelliğin kay
 | 2026-11-28 | Mihsap'ın listelediği 70 özelliğin ve 3 hesaplayıcının tamamı programda olacak (bkz. bölüm 4). |
 | 2026-11-28 | Fiyatlandırma en sona bırakıldı. |
 | 2026-11-28 | Asıl hedef çalışan program; demo bir ara adım. |
-| 2026-11-29 | Programın kodu ayrı repoda: ezggggii/mizan. Demo bu repoda kalır. |
+| 2026-11-29 | Programın kodu ayrı repoda: ezggggii/nizam. Demo bu repoda kalır. |
 | 2026-11-29 | Teknoloji: her katmanda TypeScript; masaüstü Tauri; bilgisayarda SQLite, bulutta PostgreSQL. |
+| 2026-11-29 | Ürün adı şimdilik **Nizam** (eski çalışma adı Mizan). Ad sonra değişebilir; kodda tek bir sabitten okunur. Aday listesi: Denkay, Sayman, Çetele, Hazinedar, Defteray. Elenenler: Defterdar (aynı adlı şirket aracı), Katip (Katip 2005 ön muhasebe programı), Kese (eKese). Kesinleşmeden TÜRKPATENT sorgusu yapılacak. |
 | 2026-11-29 | Altyapıya defter çekirdeğiyle başlandı (Faz 1): para, hesap planı, kural tablosu, yevmiye, ters kayıt, dönem kilidi, denetim izi, mizan. |
 
 ## 2. Mimari ilkeler (programa çevirirken uyulacak)
@@ -109,7 +110,7 @@ Bu dosya, demoda ve rehberde verilen her kararın ve eklenen her özelliğin kay
 - Asistan yetkileri: otomatik kayıt eşiği, limitli otomatik onay, süre ve mevzuat uyarıları
 - Güvenlik: şifreleme, Türkiye'de sunucu, yedek, geri yükleme testi, güvenlik testi, KVKK, iki adımlı giriş, denetim kayıtları
 - Bağlantılar: entegratör, banka, muhasebe programı, DBS, API anahtarı, MCP, Excel
-- Uygulamalar: Mizan Cep (iOS, Android), web, masaüstü; bağlı cihazlar
+- Uygulamalar: Nizam Cep (iOS, Android), web, masaüstü; bağlı cihazlar
 - Abonelik: plan, kontör, yenileme (fiyat sonra)
 
 ### Genel
@@ -139,4 +140,5 @@ Tüm rakamlar ikincil kaynaktan; programa girmeden önce resmî metinle ve bir S
 - Mali müşavir tarafının ilk sürümdeki kapsamı
 - Bordro kapsamda mı
 - Seçilecek özel entegratör
-- Kalıcı ürün adı ("Mizan" geçici)
+- Kalıcı ürün adı ("Nizam" şimdilik; TÜRKPATENT ve alan adı kontrolü bekliyor)
+- Danışman SMMM bulunması (kuralların doğrulanması ve örnek işlem seti)
