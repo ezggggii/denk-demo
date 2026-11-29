@@ -27,6 +27,7 @@ Bu dosya, demoda ve rehberde verilen her kararın ve eklenen her özelliğin kay
 | 2026-11-29 | Mali müşavir kontrolü: kapsamlı resmî inceleme bir kez, altyapı ve arayüz bitince yapılır. Süreç içinde kullanıcının tanıdığı muhasebecilere takılınan noktalar sorulur. Kurallar resmî kaynaktan (Resmî Gazete, GİB) alınır ve kaynağı yazılır; Resmî Gazete ve GİB duyuruları otomatik takip edilir; e-Fatura GİB doğrulama dosyalarıyla otomatik kontrol edilir. Sistem şüpheli kuralları işaretler, insan onaylar. |
 | 2026-11-29 | Öncelik: program kendi amacını ve her hizmetini bilmeli. Kodda bilgi katmanı (src/bilgi): amaç, normal programın işleri, farklarımız, hedefler, ilkeler, her hizmet için amaç / kim ne için kullanır / otomasyon / yapay zekâ rolü / kurallar / mevzuat / strateji. Asistan cevaplarını buradan üretir. Yeni özellik önce kataloğa yazılır. Okunur hali: ezggggii/nizam docs/HIZMETLER.md |
 | 2026-11-29 | Rehberdeki yasal çerçeve, kaynaklar, referans veriler, araştırma kuyruğu ve rakip karşılaştırması programın bilgi katmanına bağlandı (ezggggii/nizam src/bilgi). Rakiplerde olup eksik kalan temel modüller eklendi: çek ve senet, teklif-sipariş-irsaliye, kredi kartı ve POS, demirbaş ve amortisman, enflasyon düzeltmesi, stopaj ve muhtasar, vergi takvimi, beyanname hazırlığı, Excel aktarımı, klavye kısayolları. İlke: rakiplerin yaptığı her iş ve fazlası; hiçbir yasal eksik yok. |
+| 2026-11-29 | Mihsap sitesinin tamamı tarandı (Tüm Özellikler 70 + 3 hesaplayıcı, fiyat tablosu 20, ana sayfa, entegrasyonlar, DBS rehberi, API, SSS 48 soru). Sitedeki "100+" iddiası entegrasyon sayısı içindir. Her madde nizam src/bilgi/rakipler.ts içinde bir hizmete bağlı. Eklenenler: geliştirici API (belge → JSON, OCR, banka ekstresi PDF okuma), ücretsiz deneme ve web demosu, destek merkezi, beyanname kapsamı (KDV, MUHSGK, geçici, yıllık gelir/kurumlar, damga, ÖTV IV, GEKAP), DBS defter türleri ve toplu aktarım, AI Onay istisnaları (demirbaş, yatırım, özel kalem), güvenlik standartları (TLS 1.3, AES-256, OWASP ASVS L2), dağıtım (Windows, Mac, iOS, Android, AppGallery), 23 e-belge sağlayıcısı ve 7 banka entegrasyon hedefi. Fark: Mihsap 2-5 yıl arşivliyor, biz yasal 10 yıl. İş fikri: banka pazar yeri ortaklığı (Mihsap QNB Dijital Köprü'de). |
 | 2026-11-29 | Altyapıya defter çekirdeğiyle başlandı (Faz 1): para, hesap planı, kural tablosu, yevmiye, ters kayıt, dönem kilidi, denetim izi, mizan. |
 
 ## 2. Mimari ilkeler (programa çevirirken uyulacak)
@@ -129,6 +130,9 @@ Bu dosya, demoda ve rehberde verilen her kararın ve eklenen her özelliğin kay
 - Abonelik: plan, kontör, yenileme (fiyat sonra)
 
 ### Genel
+- Geliştirici API'si: belge yükle → muhasebe verisi JSON, fiş/fatura OCR, banka ekstresi PDF okuma
+- Ücretsiz deneme ve web sitesinde belge okutma demosu
+- Destek ve yardım merkezi (asistan önce cevaplar, çözemezse destek kaydı)
 - Başlıkta bildirim zili ve Bildirimler ekranı (aktarım, e-fatura, belge, süre, mevzuat, ürün)
 - Asistan paneli: veriyle sohbet, rapor, fatura kesme, hatırlatma, mevzuat, ürün yardımı ("nasıl" soruları)
 
