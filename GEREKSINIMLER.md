@@ -21,6 +21,9 @@ Bu dosya, demoda ve rehberde verilen her kararın ve eklenen her özelliğin kay
 | 2026-11-28 | Mihsap'ın listelediği 70 özelliğin ve 3 hesaplayıcının tamamı programda olacak (bkz. bölüm 4). |
 | 2026-11-28 | Fiyatlandırma en sona bırakıldı. |
 | 2026-11-28 | Asıl hedef çalışan program; demo bir ara adım. |
+| 2026-11-29 | Programın kodu ayrı repoda: ezggggii/mizan. Demo bu repoda kalır. |
+| 2026-11-29 | Teknoloji: her katmanda TypeScript; masaüstü Tauri; bilgisayarda SQLite, bulutta PostgreSQL. |
+| 2026-11-29 | Altyapıya defter çekirdeğiyle başlandı (Faz 1): para, hesap planı, kural tablosu, yevmiye, ters kayıt, dönem kilidi, denetim izi, mizan. |
 
 ## 2. Mimari ilkeler (programa çevirirken uyulacak)
 
