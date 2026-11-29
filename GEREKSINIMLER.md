@@ -26,6 +26,7 @@ Bu dosya, demoda ve rehberde verilen her kararın ve eklenen her özelliğin kay
 | 2026-11-29 | Ürün adı şimdilik **Nizam** (eski çalışma adı Mizan). Ad sonra değişebilir; kodda tek bir sabitten okunur. Aday listesi: Denkay, Sayman, Çetele, Hazinedar, Defteray. Elenenler: Defterdar (aynı adlı şirket aracı), Katip (Katip 2005 ön muhasebe programı), Kese (eKese). Kesinleşmeden TÜRKPATENT sorgusu yapılacak. |
 | 2026-11-29 | Mali müşavir kontrolü: kapsamlı resmî inceleme bir kez, altyapı ve arayüz bitince yapılır. Süreç içinde kullanıcının tanıdığı muhasebecilere takılınan noktalar sorulur. Kurallar resmî kaynaktan (Resmî Gazete, GİB) alınır ve kaynağı yazılır; Resmî Gazete ve GİB duyuruları otomatik takip edilir; e-Fatura GİB doğrulama dosyalarıyla otomatik kontrol edilir. Sistem şüpheli kuralları işaretler, insan onaylar. |
 | 2026-11-29 | Öncelik: program kendi amacını ve her hizmetini bilmeli. Kodda bilgi katmanı (src/bilgi): amaç, normal programın işleri, farklarımız, hedefler, ilkeler, her hizmet için amaç / kim ne için kullanır / otomasyon / yapay zekâ rolü / kurallar / mevzuat / strateji. Asistan cevaplarını buradan üretir. Yeni özellik önce kataloğa yazılır. Okunur hali: ezggggii/nizam docs/HIZMETLER.md |
+| 2026-11-29 | Rehberdeki yasal çerçeve, kaynaklar, referans veriler, araştırma kuyruğu ve rakip karşılaştırması programın bilgi katmanına bağlandı (ezggggii/nizam src/bilgi). Rakiplerde olup eksik kalan temel modüller eklendi: çek ve senet, teklif-sipariş-irsaliye, kredi kartı ve POS, demirbaş ve amortisman, enflasyon düzeltmesi, stopaj ve muhtasar, vergi takvimi, beyanname hazırlığı, Excel aktarımı, klavye kısayolları. İlke: rakiplerin yaptığı her iş ve fazlası; hiçbir yasal eksik yok. |
 | 2026-11-29 | Altyapıya defter çekirdeğiyle başlandı (Faz 1): para, hesap planı, kural tablosu, yevmiye, ters kayıt, dönem kilidi, denetim izi, mizan. |
 
 ## 2. Mimari ilkeler (programa çevirirken uyulacak)
@@ -76,6 +77,18 @@ Bu dosya, demoda ve rehberde verilen her kararın ve eklenen her özelliğin kay
 - Virmanlar: iki ucu eşleştirme, dövizli virmanda TCMB kuru ve kur farkı
 - Kurallar: banka açıklamasına göre hesap eşleştirme
 - Hesaplar: fiş serisi ve numara yönetimi, döviz hesapları
+
+### Kasa ve Banka (ek, rakiplerden)
+- Çek ve senet: portföy, ciro, tahsil, karşılıksız; vade hatırlatma
+- Kredi kartı ve POS: ekstre, komisyon ayrımı
+
+### Faturalar (ek, rakiplerden)
+- Teklif, sipariş, irsaliye ve fatura döngüsü tek tıkla; e-İrsaliye; faturası kesilmemiş irsaliyeye 5. gün uyarısı
+
+### Muhasebe (ek, rakiplerden)
+- Demirbaş ve amortisman, enflasyon düzeltmesi
+- Stopaj ve muhtasar listesi, vergi takvimi, beyanname hazırlığı
+- Excel içe ve dışa aktarım her listede, klavye kısayolları (F2), VKN ile otomatik cari
 
 ### Stok
 - Ürün, birim, mevcut, kritik seviye; satış faturasıyla stok düşümü; gelen e-faturadan stok girişi
