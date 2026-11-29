@@ -354,13 +354,24 @@ V.ana = () => { const o = ozet(); return `
     </div>
   </div>`; };
 
+const dongu = {
+  'Teklif': [['TKL-2026-014','24.11.2026','Kuzey Catering','40 kişilik kahve servisi',9600,'Bekliyor','Siparişe çevir'],['TKL-2026-013','18.11.2026','Moda Ofis Kat Mal.','Aylık ofis kahvesi',4200,'Kabul edildi','Siparişe çevir']],
+  'Sipariş': [['SIP-2026-031','26.11.2026','Moda Ofis Kat Mal.','Aylık ofis kahvesi',4200,'Hazırlanıyor','İrsaliyeye çevir'],['SIP-2026-030','21.11.2026','Kuzey Catering','Pasta ve tatlı',3150,'Sevk edildi','Faturaya çevir']],
+  'İrsaliye': [['IRS-2026-052','25.11.2026','Kuzey Catering','Pasta ve tatlı (e-İrsaliye)',3150,'Fatura için 4 gün','Faturaya çevir'],['IRS-2026-051','20.11.2026','Moda Ofis Kat Mal.','Kahve çekirdeği 5 kg',4450,'Faturalandı','']],
+};
+const donguTablo = (f) => `
+  <div class="why" style="margin-bottom:10px">${f==='İrsaliye' ? 'İrsaliyesi kesilip faturası kesilmeyen teslimler için 5. günde uyarırım; fatura 7 gün içinde düzenlenmeli. Hasılatı 10 milyon TL ve üstü firmalarda irsaliye e-İrsaliye olarak gider.' : 'Teklif siparişe, sipariş irsaliyeye, irsaliye faturaya tek tıkla döner; satırları yeniden yazmazsın.'}</div>
+  <div class="card" style="padding:0"><div class="tbl-wrap"><table><thead><tr><th>No</th><th>Tarih</th><th>Cari</th><th>İçerik</th><th class="r">Tutar</th><th>Durum</th><th></th></tr></thead><tbody>
+  ${dongu[f].map(r=>`<tr><td class="num">${r[0]}</td><td class="num">${r[1]}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td class="r num">${TL(r[4])}</td><td>${r[5].includes('gün')?`<span class="pill p-warn">${r[5]}</span>`:`<span class="pill p-ink">${r[5]}</span>`}</td><td>${r[6]?`<button class="btn sm pri" data-toast="${r[0]} ${r[6].replace(' çevir','')} belgesine çevrildi, satırlar aynen taşındı (demo).">${r[6]}</button>`:''}</td></tr>`).join('')}
+  </tbody></table></div></div>`;
+
 V.faturalar = () => { const f = param || 'Tümü'; const list = faturalar.filter(x => f==='Tümü' || x.tur===f || x.durum===f); return `
   <div class="head"><div><h1>Faturalar</h1><div class="sub">Satış ve alış faturaları, e-Fatura ve e-Arşiv tek listede</div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn">Excel'e aktar</button><button class="btn pri" data-go="fatura-yeni">+ Yeni Fatura</button></div></div>
-  <div class="tabs" role="tablist">${['Tümü','Satış','Alış','Gecikti','Taslak'].map(t=>`<button class="tab" role="tab" aria-selected="${t===f}" data-go="faturalar" data-p="${t}">${t}</button>`).join('')}</div>
-  <div class="card" style="padding:0"><div class="tbl-wrap"><table><thead><tr><th>Fatura no</th><th>Tarih</th><th>Vade</th><th>Cari</th><th>Tür</th><th>Belge</th><th class="r">KDV hariç</th><th class="r">KDV</th><th class="r">Toplam</th><th>Durum</th></tr></thead><tbody>
+  <div class="tabs" role="tablist">${['Tümü','Satış','Alış','Gecikti','Taslak','Teklif','Sipariş','İrsaliye'].map(t=>`<button class="tab" role="tab" aria-selected="${t===f}" data-go="faturalar" data-p="${t}">${t}</button>`).join('')}</div>
+  ${dongu[f] ? donguTablo(f) : `<div class="card" style="padding:0"><div class="tbl-wrap"><table><thead><tr><th>Fatura no</th><th>Tarih</th><th>Vade</th><th>Cari</th><th>Tür</th><th>Belge</th><th class="r">KDV hariç</th><th class="r">KDV</th><th class="r">Toplam</th><th>Durum</th></tr></thead><tbody>
   ${list.map(x=>`<tr class="click" data-go="fatura-yeni" data-p="${x.no}"><td class="num">${x.no}</td><td class="num">${x.tarih}</td><td class="num">${x.vade}</td><td>${esc(cariAd(x.cari))}</td><td>${x.tur}</td><td><span class="pill p-ink">${x.belge}</span></td><td class="r num">${TL(x.matrah)}</td><td class="r num">%${x.kdv}</td><td class="r num">${TL(top(x))}</td><td>${pillDurum(x.durum)}</td></tr>`).join('') || `<tr><td colspan="10" class="sub" style="padding:24px;text-align:center">Bu filtrede fatura yok.</td></tr>`}
-  </tbody></table></div></div>`; };
+  </tbody></table></div></div>`}`; };
 
 let taslak = null;
 V['fatura-yeni'] = () => {
@@ -510,7 +521,7 @@ V['cari-detay'] = () => { const c = cariler.find(x=>x.id===param) || cariler[0];
 
 V.banka = () => { const s = param || 'Hareketler'; return `
   <div class="head"><div><h1>Kasa ve Banka</h1><div class="sub">Ekstreyi yükle ya da bankayı bağla, hareketleri asistan eşleştirsin</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn">Ekstre yükle (PDF/Excel)</button><button class="btn pri">+ Kasa / banka hareketi</button></div></div>
-  ${sekme('banka', ['Hareketler','Virmanlar','Kurallar','Hesaplar'], s)}
+  ${sekme('banka', ['Hareketler','Virmanlar','Çek ve senet','Kredi kartı','Kurallar','Hesaplar'], s)}
   ${s==='Hareketler' ? `
   <div class="grid kpis" style="margin-bottom:14px">
     <div class="card kpi"><div class="l">İş Bankası · Vadesiz TL</div><div class="v num">68.940,15 ₺</div><div class="d sub">Son ekstre 26.11.2026</div></div>
@@ -530,6 +541,25 @@ V.banka = () => { const s = param || 'Hareketler'; return `
     <tr><td class="num">25.11.2026</td><td>İş Bankası TL</td><td>Garanti POS</td><td class="r num">5.000,00 ₺</td><td><span class="pill p-ok">İki ucu eşleşti</span></td></tr>
     <tr><td class="num">18.11.2026</td><td>İş Bankası USD</td><td>İş Bankası TL</td><td class="r num">1.000,00 $ → 42.150,00 ₺</td><td><span class="pill p-ok">Eşleşti</span> <span class="sub">İşlem günü kuru 42,1500 · kur farkı 0,00 ₺</span></td></tr>
     <tr><td class="num">12.11.2026</td><td>Kasa</td><td>İş Bankası TL</td><td class="r num">12.000,00 ₺</td><td><span class="pill p-warn">Karşı hareket bekleniyor</span> <button class="btn sm" data-toast="Sürükle-bırak ile eşleştirme açılacak (demo).">Elle eşleştir</button></td></tr>
+  </tbody></table></div></div>` : ''}
+  ${s==='Çek ve senet' ? `
+  <div class="grid kpis" style="margin-bottom:14px">
+    <div class="card kpi"><div class="l">Portföydeki müşteri çekleri</div><div class="v num">27.500,00 ₺</div><div class="d sub">2 çek</div></div>
+    <div class="card kpi"><div class="l">Verilen çek ve senetler</div><div class="v num">18.000,00 ₺</div><div class="d sub">1 senet</div></div>
+    <div class="card kpi"><div class="l">7 gün içinde vadesi gelen</div><div class="v num">12.500,00 ₺</div></div>
+  </div>
+  <div class="card" style="padding:0"><div class="bulkbar"><span class="sub">Her durum değişikliği (tahsil, ciro, bankaya verme, karşılıksız) kendi fişini üretir.</span><span style="flex:1"></span><button class="btn sm pri" data-toast="Çek / senet giriş formu açılacak (demo).">+ Çek / senet</button></div>
+  <div class="tbl-wrap"><table><thead><tr><th>Tür</th><th>Keşideci / lehtar</th><th>Banka · no</th><th>Vade</th><th class="r">Tutar</th><th>Durum</th><th></th></tr></thead><tbody>
+    <tr><td>Müşteri çeki</td><td>Kuzey Catering</td><td class="num">Akbank · 1204587</td><td class="num">03.12.2026</td><td class="r num">12.500,00 ₺</td><td><span class="pill p-warn">Vadeye 4 gün</span></td><td><button class="btn sm" data-toast="Çek tahsile verildi, 101 → 102 fişi hazırlandı (demo).">Tahsile ver</button></td></tr>
+    <tr><td>Müşteri çeki</td><td>Moda Ofis Kat Mal.</td><td class="num">Ziraat · 0098211</td><td class="num">15.01.2027</td><td class="r num">15.000,00 ₺</td><td><span class="pill p-ink">Portföyde</span></td><td><button class="btn sm" data-toast="Çek Metro Toptan'a ciro edildi, fiş hazırlandı (demo).">Ciro et</button></td></tr>
+    <tr><td>Borç senedi</td><td>Kahve Dünyası Toptan</td><td class="num">—</td><td class="num">20.12.2026</td><td class="r num">18.000,00 ₺</td><td><span class="pill p-ink">Ödenecek</span></td><td></td></tr>
+  </tbody></table></div></div>` : ''}
+  ${s==='Kredi kartı' ? `
+  <div class="why" style="margin-bottom:10px">Kart ekstresini okuyup her harcamayı fişiyle eşliyorum. Ödeme gününde kart borcu bankadan virmanla kapanır.</div>
+  <div class="card" style="padding:0"><div class="tbl-wrap"><table><thead><tr><th>Tarih</th><th>Harcama</th><th class="r">Tutar</th><th>Eşleşme</th></tr></thead><tbody>
+    <tr><td class="num">24.11.2026</td><td>Shell Moda</td><td class="r num">1.850,00 ₺</td><td><span class="pill p-ok">Fişle eşleşti</span> <span class="sub">Akaryakıt şablonu</span></td></tr>
+    <tr><td class="num">21.11.2026</td><td>Trendyol</td><td class="r num">2.340,00 ₺</td><td><span class="pill p-warn">Faturası bekleniyor</span></td></tr>
+    <tr><td class="num">19.11.2026</td><td>Google Workspace</td><td class="r num">540,00 ₺</td><td><span class="pill p-ai">Öneri · %92</span> <span class="sub">Yazılım gideri</span></td></tr>
   </tbody></table></div></div>` : ''}
   ${s==='Kurallar' ? `
   <div class="card" style="padding:0"><div class="bulkbar"><span class="sub">Banka açıklamasında bu ifade geçerse hareketi doğrudan şu hesaba yaz. Düzelttiğin eşleşmelerden yeni kural öneririm.</span><span style="flex:1"></span><button class="btn sm pri" data-toast="Yeni kural formu açılacak (demo).">+ Kural</button></div>
@@ -592,8 +622,8 @@ V.raporlar = () => { const o=ozet(); const ay=[['Haz',92,61],['Tem',104,66],['A�
   </div>
   <h2 style="margin:18px 0 8px;font-size:15px">Tüm raporlar</h2>
   <div class="rgrp">${[
-    ['Muhasebe',['Gelir tablosu','Bilanço','Mizan','Yevmiye ve kebir']],
-    ['Vergi',['KDV indirim listesi','Tevkifatlı satışlar','Ba-Bs özeti','Fatura bilgileri listesi']],
+    ['Muhasebe',['Gelir tablosu','Bilanço','Mizan','Yevmiye ve kebir','Demirbaş ve amortisman','Enflasyon düzeltmesi']],
+    ['Vergi',['KDV indirim listesi','Tevkifatlı satışlar','Muhtasar ve stopaj listesi','Ba-Bs özeti','Fatura bilgileri listesi','Beyanname hazırlığı','Vergi takvimi']],
     ['Cari, stok, nakit',['Cari yaşlandırma','Ürün bazında satış','Nakit akış tahmini']],
     ['Kontrol',['AI onay raporu','Belge ve banka istatistikleri','Denetim kayıtları']],
   ].map(([g,l])=>`<div class="card"><b>${g}</b>${l.map(r=>`<button class="rlink" data-toast="${r} açılacak, Excel ve PDF olarak alınabilir (demo).">${r}<span>→</span></button>`).join('')}</div>`).join('')}
