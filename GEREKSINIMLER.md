@@ -25,6 +25,7 @@ Bu dosya, demoda ve rehberde verilen her kararın ve eklenen her özelliğin kay
 | 2026-11-29 | Teknoloji: her katmanda TypeScript; masaüstü Tauri; bilgisayarda SQLite, bulutta PostgreSQL. |
 | 2026-11-29 | Ürün adı şimdilik **Nizam** (eski çalışma adı Mizan). Ad sonra değişebilir; kodda tek bir sabitten okunur. Aday listesi: Denkay, Sayman, Çetele, Hazinedar, Defteray. Elenenler: Defterdar (aynı adlı şirket aracı), Katip (Katip 2005 ön muhasebe programı), Kese (eKese). Kesinleşmeden TÜRKPATENT sorgusu yapılacak. |
 | 2026-11-29 | Mali müşavir kontrolü: kapsamlı resmî inceleme bir kez, altyapı ve arayüz bitince yapılır. Süreç içinde kullanıcının tanıdığı muhasebecilere takılınan noktalar sorulur. Kurallar resmî kaynaktan (Resmî Gazete, GİB) alınır ve kaynağı yazılır; Resmî Gazete ve GİB duyuruları otomatik takip edilir; e-Fatura GİB doğrulama dosyalarıyla otomatik kontrol edilir. Sistem şüpheli kuralları işaretler, insan onaylar. |
+| 2026-11-29 | Öncelik: program kendi amacını ve her hizmetini bilmeli. Kodda bilgi katmanı (src/bilgi): amaç, normal programın işleri, farklarımız, hedefler, ilkeler, her hizmet için amaç / kim ne için kullanır / otomasyon / yapay zekâ rolü / kurallar / mevzuat / strateji. Asistan cevaplarını buradan üretir. Yeni özellik önce kataloğa yazılır. Okunur hali: ezggggii/nizam docs/HIZMETLER.md |
 | 2026-11-29 | Altyapıya defter çekirdeğiyle başlandı (Faz 1): para, hesap planı, kural tablosu, yevmiye, ters kayıt, dönem kilidi, denetim izi, mizan. |
 
 ## 2. Mimari ilkeler (programa çevirirken uyulacak)
