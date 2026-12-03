@@ -31,6 +31,11 @@ Bu dosya, demoda ve rehberde verilen her kararın ve eklenen her özelliğin kay
 | 2026-11-29 | Altyapıya defter çekirdeğiyle başlandı (Faz 1): para, hesap planı, kural tablosu, yevmiye, ters kayıt, dönem kilidi, denetim izi, mizan. |
 | 2026-11-30 | Faz 1 tamamlandı. Yerel veritabanı SQLite (Node'un yerleşik modülü, ek bağımlılık yok); defter kuralları veritabanında da korunur (fiş silinmez/değişmez, dengesiz fiş yarım kalmaz, numara atlamaz). Firma kartı: VKN/TCKN kontrolü, hukuki yapıya göre yasal defter türü (şirketler bilanço, serbest meslek kazanç defteri, çiftçi işletme), e-Defter şartları, bilanço sınırı uyarısı. Cari: 120/320 altında otomatik alt hesap, aynı vergi numarasıyla ikinci cari yok, bakiye ve ekstre defterden, silme yok pasife alma var. Kasa/banka: IBAN zorunlu, döviz hesabı (her satırda döviz tutarı ve kur, TL tutarı kurla tutmalı), hesap ve yıl bazında atlamayan tahsil/tediye serileri, kasa eksiye düşmez. Eklenen hizmet: işletme defteri ve serbest meslek kazanç defteri (Faz 2). Eklenen araştırma: VUK 177 hizmet ve karma sınırları (madde 14); doğrulanana kadar program hizmet işletmelerinde sınır tahmini yapmaz. |
 | 2026-12-01 | Döviz kurları canlı alınır (kullanıcı isteği): TCMB günlük bülteni internetten çekilir, her bülten saklanır, internet yokken saklı kurla çalışılır. İşlem kuru işlem gününden önceki son bültenden, varsayılan döviz alış; bülten numarası fişe yazılır. Doğru kur henüz yayımlanmadıysa eski kura düşülmez. Hangi gün ve hangi kurun kullanılacağı araştırma 15 ile kesinleşecek. |
+| 2026-12-01 | Gece çalışmasıyla Faz 2-5 tamamlandı (ezggggii/nizam): fatura ve e-belge (UBL-TR, entegratör arayüzü, tevkifat, e-SMM), banka (hareket, virman, çek-senet, kredi kartı, döviz değerlemesi), stok ve teklif-sipariş-irsaliye, vergi (KDV, muhtasar, Ba-Bs, takvim, gecikme zammı, geçici vergi, yıllık beyan taslağı, asgari kurumlar vergisi), sabit kıymet ve amortisman, enflasyon düzeltmesi (2025-2027 uygulanmıyor), mali tablolar ve dijital denetim, belge arşivi (en uzun yasal saklama süresi), asistan ve uyarılar, mali müşavir paneli ve talepler, Luca/Zirve/Logo/Mikro/ETA aktarımı, e-Defter (XBRL GL taslağı, ön kontrol, berat takvimi), bordro (brütten nete, işveren maliyeti, muhasebe kaydı), yerel geliştirici API'si, deneme verisi ve abonelik iskeleti. Kuşkulu her nokta "muhasebeciye sorulacaklar" listesinde (nizam docs/SORULACAKLAR.md). |
+| 2026-12-03 | Kullanıcı onayıyla: gece kodu ana kopyaya eklendi; asistan resmî Anthropic SDK'sıyla Claude'a bağlandı (anahtar koda yazılmaz, işletme sahibinin onayı ve kişisel veri maskeleme kilit olarak kalır); masaüstü programın (Tauri) ilk ekranları başladı: Ana Sayfa, Cari Hesaplar, Belgeler, Kasa ve Banka, Mizan, Asistan paneli. Ekranlar iş kurallarını yeniden yazmaz, yerel motordan (yalnız 127.0.0.1, oturum belirteci) okur. |
+| 2026-12-03 | KVKK düzeltmesi: 2024 KVKK 9. madde değişikliğinden sonra yurt dışındaki yapay zekâya sürekli veri aktarımında açık rıza tek başına yetmiyor; standart sözleşme ve Kurum'a bildirim gerekiyor. Satışa çıkmadan KVKK avukatıyla aydınlatma metni, standart sözleşme ve kullanıcı veri işleme sözleşmesi hazırlanacak; o zamana kadar veri gönderimi kapalı. Bulut sunucusu Türkiye'de olacak. |
+| 2026-12-03 | Önerilen sıralar (kullanıcıya sunuldu): belge kanallarında önce e-posta, sonra WhatsApp; yazar kasada önce Z raporu fotoğrafı; bordroda SGK bildirgesi ve teşvikler muhasebeci incelemesinden sonra; API internete kapalı; veritabanı şifrelemesi (SQLCipher) masaüstüyle birlikte; ürün adı ve alan adı TÜRKPATENT sorgusundan sonra. |
+| 2026-12-03 | Stok çıkış günü: program şu an fatura gününde düşüyor; doğrusunun teslim (irsaliye) günü olduğu düşünülüyor, muhasebeci onayıyla değişecek. Asgari kurumlar vergisinde kanunun izin verdiği indirimler ve geçici vergi mahsubunun ayrı işaretle tutulması da düzeltilecek. |
 
 ## 2. Mimari ilkeler (programa çevirirken uyulacak)
 
@@ -96,6 +101,11 @@ Bu dosya, demoda ve rehberde verilen her kararın ve eklenen her özelliğin kay
 ### Stok
 - Ürün, birim, mevcut, kritik seviye; satış faturasıyla stok düşümü; gelen e-faturadan stok girişi
 
+### Personel ve Bordro
+- Brütten nete ve netten brüte, asgari ücret gelir ve damga vergisi istisnası, yılbaşından bu yana matrah (dilim geçişi), eksik gün, nakit yemek bedeli
+- İşveren maliyeti, Hazine indirimi (şartlı), muhasebe kaydı (770 / 335 / 360 / 361), muhtasara otomatik aktarım
+- Sonraki aşama: SGK aylık bildirgesi (e-Bildirge) ve işveren teşvikleri
+
 ### Raporlar
 - Gelir-gider grafiği, KDV özeti
 - Dijital denetim: sıra no atlaması, alış-satış ve KDV oranı kontrolü, tevkifat kontrolü, 7 gün fatura süresi, mükerrer belge
@@ -105,6 +115,11 @@ Bu dosya, demoda ve rehberde verilen her kararın ve eklenen her özelliğin kay
 - Cari, stok, nakit: yaşlandırma, ürün bazında satış, nakit akış
 - Kontrol: AI onay raporu, belge ve banka istatistikleri, denetim kayıtları
 - Hesaplayıcılar: gelir vergisi, finansman gider kısıtlaması, binek otomobil gider kısıtlaması
+
+### Vergi ve Beyanname
+- KDV, muhtasar ve prim hizmet, Ba-Bs, geçici vergi, yıllık gelir/kurumlar beyan taslakları; son günler resmî tatile göre kayar
+- Asgari kurumlar vergisi karşılaştırması, kanunen kabul edilmeyen giderler, gecikme zammı ve pişmanlık hesabı, enflasyon düzeltmesi şartı
+- e-Defter: dönem kilidi ve dengeli mizan ön kontrolü, berat son günleri; gönderim mali mühürle
 
 ### e-Belgeler
 - Gönderilen / gelen, kontör
@@ -159,7 +174,10 @@ Tüm rakamlar ikincil kaynaktan; programa girmeden önce resmî metinle ve bir S
 
 - Fiyat modeli (en sona bırakıldı)
 - Mali müşavir tarafının ilk sürümdeki kapsamı
-- Bordro kapsamda mı
-- Seçilecek özel entegratör
+- Bordronun SGK bildirgesi ve teşvik kapsamı (öneri: muhasebeci incelemesinden sonra)
+- Seçilecek özel entegratör (öneri: 3 entegratör fiyat ve teknik karşılaştırması)
+- KVKK yurt dışı aktarım dayanağı (avukat), bulut sağlayıcısı (Türkiye'de)
+- Mali mühür ve e-Defter yazılımı için GİB şartları (araştırma 29)
+- Muhasebeciye sorulacak 17 madde: nizam docs/SORULACAKLAR.md
 - Kalıcı ürün adı ("Nizam" şimdilik; TÜRKPATENT ve alan adı kontrolü bekliyor)
 - Final inceleme için SMMM ve örnek işlem seti (altyapı ve arayüz bitince); erken danışma kullanıcının tanıdığı muhasebecilerle

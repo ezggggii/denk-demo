@@ -294,6 +294,8 @@ const ic = {
   cari:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .8 3 3 3 6"/>',
   banka:'<path d="M3 9 12 4l9 5"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>',
   stok:'<path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/>',
+  bordro:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6V4h8v2M3 12h18"/>',
+  vergi:'<path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
   rapor:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   ebelge:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
   musavir:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/><path d="m15 17 2 2 3-3"/>',
@@ -301,8 +303,8 @@ const ic = {
 };
 const menu = [
   ['grp','Genel'], ['ana','Ana Sayfa','home'],
-  ['grp','İşlemler'], ['faturalar','Faturalar','fatura'], ['giderler','Giderler ve Fişler','gider'], ['cari','Cari Hesaplar','cari'], ['banka','Kasa ve Banka','banka','2'], ['stok','Stok','stok'],
-  ['grp','Takip'], ['raporlar','Raporlar','rapor'], ['ebelge','e-Belgeler','ebelge'], ['musavir','Mali Müşavirim','musavir','1'], ['ayarlar','Ayarlar','ayar'],
+  ['grp','İşlemler'], ['faturalar','Faturalar','fatura'], ['giderler','Giderler ve Fişler','gider'], ['cari','Cari Hesaplar','cari'], ['banka','Kasa ve Banka','banka','2'], ['stok','Stok','stok'], ['bordro','Personel ve Bordro','bordro'],
+  ['grp','Takip'], ['raporlar','Raporlar','rapor'], ['beyanname','Vergi ve Beyanname','vergi'], ['ebelge','e-Belgeler','ebelge'], ['musavir','Mali Müşavirim','musavir','1'], ['ayarlar','Ayarlar','ayar'],
   ['grp','Mali müşavir'], ['panel','Müşavir Paneli','musavir'],
 ];
 let cur = 'ana', param = null;
@@ -584,6 +586,43 @@ V.stok = () => `
   <div class="card" style="padding:0"><div class="tbl-wrap"><table><thead><tr><th>Ürün</th><th>Birim</th><th class="r">Mevcut</th><th class="r">Kritik seviye</th><th class="r">Alış fiyatı</th><th></th></tr></thead><tbody>
   ${[['Kahve çekirdeği (Brezilya)','Kg',6,5,890],['Süt 1L','Adet',42,30,39],['Karton bardak 12oz','Koli',2,3,640],['Cheesecake (dilim)','Adet',18,10,55],['Şurup - karamel','Şişe',4,2,310]].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="r num">${r[2]}</td><td class="r num">${r[3]}</td><td class="r num">${TL(r[4])}</td><td>${r[2]<=r[3]?'<span class="pill p-warn">Sipariş ver</span>':''}</td></tr>`).join('')}
   </tbody></table></div></div>`;
+
+V.bordro = () => `
+  <div class="head"><div><h1>Personel ve Bordro</h1><div class="sub">Kasım 2026 · brütten nete, işveren maliyeti ve muhasebe kaydı kendiliğinden</div></div><button class="btn pri" data-toast="Bordro taslağı hazırlandı; onaylayınca 770 / 335 / 360 / 361 fişi kesilir.">Kasım bordrosunu hazırla</button></div>
+  <div class="card" style="padding:0"><div class="tbl-wrap"><table><thead><tr><th>Personel</th><th>Görev</th><th class="r">Brüt</th><th class="r">SGK + işsizlik (işçi)</th><th class="r">Gelir vergisi</th><th class="r">Damga</th><th class="r">Net</th><th class="r">İşveren maliyeti</th></tr></thead><tbody>
+    <tr><td>Elif Arslan</td><td>Barista</td><td class="r num">${TL(33030)}</td><td class="r num">${TL(4954.50)}</td><td class="r num">${TL(0)}</td><td class="r num">${TL(0)}</td><td class="r num"><b>${TL(28075.50)}</b></td><td class="r num">${TL(40214.03)}</td></tr>
+    <tr><td>Murat Şahin</td><td>Mutfak şefi</td><td class="r num">${TL(45000)}</td><td class="r num">${TL(6750)}</td><td class="r num">${TL(3487.40)}</td><td class="r num">${TL(90.85)}</td><td class="r num"><b>${TL(34671.75)}</b></td><td class="r num">${TL(54787.50)}</td></tr>
+  </tbody></table></div></div>
+  <div class="grid two" style="margin-top:14px">
+    <div class="card"><h2>Bu bordroda neler hesaplandı</h2><table><tbody>
+      <tr><td style="white-space:normal">Asgari ücret gelir vergisi ve damga vergisi istisnası</td><td><span class="pill p-ok">Uygulandı</span></td></tr>
+      <tr><td style="white-space:normal">Yılbaşından bu yana vergi matrahı (dilim geçişi)</td><td><span class="pill p-ok">Takip ediliyor</span></td></tr>
+      <tr><td style="white-space:normal">Hazine indirimi (primler zamanında ödenirse)</td><td><span class="pill p-ink">Şartlı</span></td></tr>
+      <tr><td style="white-space:normal">Nakit yemek bedelinin sınırı aşan kısmı</td><td><span class="pill p-warn">Muhasebeci teyidi bekliyor</span></td></tr>
+      <tr><td style="white-space:normal">SGK aylık bildirgesi ve işveren teşvikleri</td><td><span class="pill p-ink">Sonraki aşama</span></td></tr>
+    </tbody></table></div>
+    <div class="card"><h2>Asistan</h2><div class="why">Kasım muhasebe kaydı: 770 Genel Yönetim Giderleri borç; 335 Personele Borçlar, 360 Ödenecek Vergi ve Fonlar, 361 Ödenecek SGK Primleri alacak. Gelir vergisi ve damga vergisi muhtasar beyannamesine kendiliğinden düşer. Oranlar doğrulanmamış kural tablolarından gelir, muhasebeci incelemesinde kontrol edilecek.</div></div>
+  </div>`;
+
+V.beyanname = () => `
+  <div class="head"><div><h1>Vergi ve Beyanname</h1><div class="sub">Beyannameler kayıtlardan taslak olarak hazırlanır; gönderim mali müşavir onayıyla</div></div><button class="btn ai" data-ai="kdv">Asistana sor</button></div>
+  <div class="card" style="padding:0"><div class="tbl-wrap"><table><thead><tr><th>Beyanname</th><th>Dönem</th><th>Son gün</th><th class="r">Tutar (taslak)</th><th>Durum</th><th></th></tr></thead><tbody>
+    <tr><td>KDV beyannamesi</td><td>Kasım 2026</td><td class="num">28.12.2026</td><td class="r num">${TL(ozet().odenecekKdv)}</td><td><span class="pill p-warn">Ay bitmedi</span></td><td><button class="btn sm" data-toast="Taslak: hesaplanan, indirilecek, devreden ve tevkifat tabloları hazır.">Taslağı gör</button></td></tr>
+    <tr><td>Muhtasar ve prim hizmet</td><td>Kasım 2026</td><td class="num">28.12.2026</td><td class="r num">—</td><td><span class="pill p-warn">Ay bitmedi</span></td><td><button class="btn sm" data-toast="Kira stopajı ve ücret vergileri listelendi.">Taslağı gör</button></td></tr>
+    <tr><td>Ba-Bs formları</td><td>Kasım 2026</td><td class="num">31.12.2026</td><td class="r num">—</td><td><span class="pill p-ink">Liste hazır</span></td><td></td></tr>
+    <tr><td>Geçici vergi (4. dönem)</td><td>Ekim–Aralık 2026</td><td class="num">17.02.2027</td><td class="r num">—</td><td><span class="pill p-ink">Dönem sürüyor</span></td><td></td></tr>
+    <tr><td>e-Defter beratı</td><td>Ağustos 2026</td><td class="num">30.11.2026</td><td class="r num">—</td><td><span class="pill p-ok">Ön kontrol geçti</span></td><td><button class="btn sm" data-toast="Mizan dengede, dönem kilitli; paket mali mühürle imzalanmayı bekliyor.">Ön kontrol</button></td></tr>
+    <tr><td>Kurumlar vergisi (yıllık)</td><td>2026</td><td class="num">30.04.2027</td><td class="r num">—</td><td><span class="pill p-ink">Yıl sonu</span></td><td></td></tr>
+  </tbody></table></div></div>
+  <div class="grid two" style="margin-top:14px">
+    <div class="card"><h2>Hesaplanan ek kontroller</h2><table><tbody>
+      <tr><td style="white-space:normal">Asgari kurumlar vergisi karşılaştırması</td><td><span class="pill p-warn">Muhasebeci teyidi bekliyor</span></td></tr>
+      <tr><td style="white-space:normal">Kanunen kabul edilmeyen giderler (binek araç sınırı, finansman gideri)</td><td><span class="pill p-ok">Hesaplanıyor</span></td></tr>
+      <tr><td style="white-space:normal">Enflasyon düzeltmesi</td><td><span class="pill p-ink">2025–2027 uygulanmıyor</span></td></tr>
+      <tr><td style="white-space:normal">Gecikme zammı ve pişmanlık hesabı</td><td><span class="pill p-ok">Hazır</span></td></tr>
+    </tbody></table></div>
+    <div class="card"><h2>Mali müşavire aktarım</h2><div class="why">Fişler Luca, Zirve, Logo, Mikro ve ETA biçiminde hazırlanır; aynı günün faturaları tek fişte birleştirilebilir. Aktarılan fiş işaretlenir, gerekirse geri alınır.</div></div>
+  </div>`;
 
 V.raporlar = () => { const o=ozet(); const ay=[['Haz',92,61],['Tem',104,66],['Ağu',98,70],['Eyl',110,72],['Eki',117,74],['Kas',Math.round(o.satis/1000),Math.round(o.gider/1000)]]; const mx=140; return `
   <div class="head"><div><h1>Raporlar</h1><div class="sub">Rapor seç ya da asistana sorarak istediğin raporu oluştur</div></div><button class="btn ai" data-ai="kar">Asistana rapor iste</button></div>
