@@ -1,4 +1,4 @@
-# Nizam: Gereksinimler ve Kararlar
+# Denk: Gereksinimler ve Kararlar
 
 Bu dosya, demoda ve rehberde verilen her kararın ve eklenen her özelliğin kaydıdır. Asıl hedef çalışan, satılabilir bir programdır; demo yalnızca ekranları gösterir. "Programa çevir" dendiğinde inşa bu dosyadan başlar. Her demo değişikliğinde bu dosya da güncellenir.
 
@@ -21,18 +21,18 @@ Bu dosya, demoda ve rehberde verilen her kararın ve eklenen her özelliğin kay
 | 2026-11-28 | Mihsap'ın listelediği 70 özelliğin ve 3 hesaplayıcının tamamı programda olacak (bkz. bölüm 4). |
 | 2026-11-28 | Fiyatlandırma en sona bırakıldı. |
 | 2026-11-28 | Asıl hedef çalışan program; demo bir ara adım. |
-| 2026-11-29 | Programın kodu ayrı repoda: ezggggii/nizam. Demo bu repoda kalır. |
+| 2026-11-29 | Programın kodu ayrı repoda: ezggggii/denk. Demo bu repoda kalır. |
 | 2026-11-29 | Teknoloji: her katmanda TypeScript; masaüstü Tauri; bilgisayarda SQLite, bulutta PostgreSQL. |
-| 2026-11-29 | Ürün adı şimdilik **Nizam** (eski çalışma adı Mizan). Ad sonra değişebilir; kodda tek bir sabitten okunur. Aday listesi: Denkay, Sayman, Çetele, Hazinedar, Defteray. Elenenler: Defterdar (aynı adlı şirket aracı), Katip (Katip 2005 ön muhasebe programı), Kese (eKese). Kesinleşmeden TÜRKPATENT sorgusu yapılacak. |
+| 2026-12-09 | Ürün adı **Denk**. Ad kodda tek bir sabitten okunur. |
 | 2026-11-29 | Mali müşavir kontrolü: kapsamlı resmî inceleme bir kez, altyapı ve arayüz bitince yapılır. Süreç içinde kullanıcının tanıdığı muhasebecilere takılınan noktalar sorulur. Kurallar resmî kaynaktan (Resmî Gazete, GİB) alınır ve kaynağı yazılır; Resmî Gazete ve GİB duyuruları otomatik takip edilir; e-Fatura GİB doğrulama dosyalarıyla otomatik kontrol edilir. Sistem şüpheli kuralları işaretler, insan onaylar. |
-| 2026-11-29 | Öncelik: program kendi amacını ve her hizmetini bilmeli. Kodda bilgi katmanı (src/bilgi): amaç, normal programın işleri, farklarımız, hedefler, ilkeler, her hizmet için amaç / kim ne için kullanır / otomasyon / yapay zekâ rolü / kurallar / mevzuat / strateji. Asistan cevaplarını buradan üretir. Yeni özellik önce kataloğa yazılır. Okunur hali: ezggggii/nizam docs/HIZMETLER.md |
-| 2026-11-29 | Rehberdeki yasal çerçeve, kaynaklar, referans veriler, araştırma kuyruğu ve rakip karşılaştırması programın bilgi katmanına bağlandı (ezggggii/nizam src/bilgi). Rakiplerde olup eksik kalan temel modüller eklendi: çek ve senet, teklif-sipariş-irsaliye, kredi kartı ve POS, demirbaş ve amortisman, enflasyon düzeltmesi, stopaj ve muhtasar, vergi takvimi, beyanname hazırlığı, Excel aktarımı, klavye kısayolları. İlke: rakiplerin yaptığı her iş ve fazlası; hiçbir yasal eksik yok. |
-| 2026-11-29 | Mihsap sitesinin tamamı tarandı (Tüm Özellikler 70 + 3 hesaplayıcı, fiyat tablosu 20, ana sayfa, entegrasyonlar, DBS rehberi, API, SSS 48 soru). Sitedeki "100+" iddiası entegrasyon sayısı içindir. Her madde nizam src/bilgi/rakipler.ts içinde bir hizmete bağlı. Eklenenler: geliştirici API (belge → JSON, OCR, banka ekstresi PDF okuma), ücretsiz deneme ve web demosu, destek merkezi, beyanname kapsamı (KDV, MUHSGK, geçici, yıllık gelir/kurumlar, damga, ÖTV IV, GEKAP), DBS defter türleri ve toplu aktarım, AI Onay istisnaları (demirbaş, yatırım, özel kalem), güvenlik standartları (TLS 1.3, AES-256, OWASP ASVS L2), dağıtım (Windows, Mac, iOS, Android, AppGallery), 23 e-belge sağlayıcısı ve 7 banka entegrasyon hedefi. Fark: Mihsap 2-5 yıl arşivliyor, biz yasal 10 yıl. İş fikri: banka pazar yeri ortaklığı (Mihsap QNB Dijital Köprü'de). |
-| 2026-11-29 | Altyapıya defter çekirdeğiyle başlandı (Faz 1): para, hesap planı, kural tablosu, yevmiye, ters kayıt, dönem kilidi, denetim izi, mizan. |
+| 2026-11-29 | Öncelik: program kendi amacını ve her hizmetini bilmeli. Kodda bilgi katmanı (src/bilgi): amaç, normal programın işleri, farklarımız, hedefler, ilkeler, her hizmet için amaç / kim ne için kullanır / otomasyon / yapay zekâ rolü / kurallar / mevzuat / strateji. Asistan cevaplarını buradan üretir. Yeni özellik önce kataloğa yazılır. Okunur hali: ezggggii/denk docs/HIZMETLER.md |
+| 2026-11-29 | Rehberdeki yasal çerçeve, kaynaklar, referans veriler, araştırma kuyruğu ve rakip karşılaştırması programın bilgi katmanına bağlandı (ezggggii/denk src/bilgi). Rakiplerde olup eksik kalan temel modüller eklendi: çek ve senet, teklif-sipariş-irsaliye, kredi kartı ve POS, demirbaş ve amortisman, enflasyon düzeltmesi, stopaj ve muhtasar, vergi takvimi, beyanname hazırlığı, Excel aktarımı, klavye kısayolları. İlke: rakiplerin yaptığı her iş ve fazlası; hiçbir yasal eksik yok. |
+| 2026-11-29 | Mihsap sitesinin tamamı tarandı (Tüm Özellikler 70 + 3 hesaplayıcı, fiyat tablosu 20, ana sayfa, entegrasyonlar, DBS rehberi, API, SSS 48 soru). Sitedeki "100+" iddiası entegrasyon sayısı içindir. Her madde denk src/bilgi/rakipler.ts içinde bir hizmete bağlı. Eklenenler: geliştirici API (belge → JSON, OCR, banka ekstresi PDF okuma), ücretsiz deneme ve web demosu, destek merkezi, beyanname kapsamı (KDV, MUHSGK, geçici, yıllık gelir/kurumlar, damga, ÖTV IV, GEKAP), DBS defter türleri ve toplu aktarım, AI Onay istisnaları (demirbaş, yatırım, özel kalem), güvenlik standartları (TLS 1.3, AES-256, OWASP ASVS L2), dağıtım (Windows, Mac, iOS, Android, AppGallery), 23 e-belge sağlayıcısı ve 7 banka entegrasyon hedefi. Fark: Mihsap 2-5 yıl arşivliyor, biz yasal 10 yıl. İş fikri: banka pazar yeri ortaklığı (Mihsap QNB Dijital Köprü'de). |
+| 2026-11-29 | Altyapıya defter çekirdeğiyle başlandı (Faz 1): para, hesap planı, kural tablosu, yevmiye, ters kayıt, dönem kilidi, denetim izi, hesap bakiyeleri. |
 | 2026-11-30 | Faz 1 tamamlandı. Yerel veritabanı SQLite (Node'un yerleşik modülü, ek bağımlılık yok); defter kuralları veritabanında da korunur (fiş silinmez/değişmez, dengesiz fiş yarım kalmaz, numara atlamaz). Firma kartı: VKN/TCKN kontrolü, hukuki yapıya göre yasal defter türü (şirketler bilanço, serbest meslek kazanç defteri, çiftçi işletme), e-Defter şartları, bilanço sınırı uyarısı. Cari: 120/320 altında otomatik alt hesap, aynı vergi numarasıyla ikinci cari yok, bakiye ve ekstre defterden, silme yok pasife alma var. Kasa/banka: IBAN zorunlu, döviz hesabı (her satırda döviz tutarı ve kur, TL tutarı kurla tutmalı), hesap ve yıl bazında atlamayan tahsil/tediye serileri, kasa eksiye düşmez. Eklenen hizmet: işletme defteri ve serbest meslek kazanç defteri (Faz 2). Eklenen araştırma: VUK 177 hizmet ve karma sınırları (madde 14); doğrulanana kadar program hizmet işletmelerinde sınır tahmini yapmaz. |
 | 2026-12-01 | Döviz kurları canlı alınır (kullanıcı isteği): TCMB günlük bülteni internetten çekilir, her bülten saklanır, internet yokken saklı kurla çalışılır. İşlem kuru işlem gününden önceki son bültenden, varsayılan döviz alış; bülten numarası fişe yazılır. Doğru kur henüz yayımlanmadıysa eski kura düşülmez. Hangi gün ve hangi kurun kullanılacağı araştırma 15 ile kesinleşecek. |
-| 2026-12-01 | Gece çalışmasıyla Faz 2-5 tamamlandı (ezggggii/nizam): fatura ve e-belge (UBL-TR, entegratör arayüzü, tevkifat, e-SMM), banka (hareket, virman, çek-senet, kredi kartı, döviz değerlemesi), stok ve teklif-sipariş-irsaliye, vergi (KDV, muhtasar, Ba-Bs, takvim, gecikme zammı, geçici vergi, yıllık beyan taslağı, asgari kurumlar vergisi), sabit kıymet ve amortisman, enflasyon düzeltmesi (2025-2027 uygulanmıyor), mali tablolar ve dijital denetim, belge arşivi (en uzun yasal saklama süresi), asistan ve uyarılar, mali müşavir paneli ve talepler, Luca/Zirve/Logo/Mikro/ETA aktarımı, e-Defter (XBRL GL taslağı, ön kontrol, berat takvimi), bordro (brütten nete, işveren maliyeti, muhasebe kaydı), yerel geliştirici API'si, deneme verisi ve abonelik iskeleti. Kuşkulu her nokta "muhasebeciye sorulacaklar" listesinde (nizam docs/SORULACAKLAR.md). |
-| 2026-12-03 | Kullanıcı onayıyla: gece kodu ana kopyaya eklendi; asistan resmî Anthropic SDK'sıyla Claude'a bağlandı (anahtar koda yazılmaz, işletme sahibinin onayı ve kişisel veri maskeleme kilit olarak kalır); masaüstü programın (Tauri) ilk ekranları başladı: Ana Sayfa, Cari Hesaplar, Belgeler, Kasa ve Banka, Mizan, Asistan paneli. Ekranlar iş kurallarını yeniden yazmaz, yerel motordan (yalnız 127.0.0.1, oturum belirteci) okur. |
+| 2026-12-01 | Gece çalışmasıyla Faz 2-5 tamamlandı (ezggggii/denk): fatura ve e-belge (UBL-TR, entegratör arayüzü, tevkifat, e-SMM), banka (hareket, virman, çek-senet, kredi kartı, döviz değerlemesi), stok ve teklif-sipariş-irsaliye, vergi (KDV, muhtasar, Ba-Bs, takvim, gecikme zammı, geçici vergi, yıllık beyan taslağı, asgari kurumlar vergisi), sabit kıymet ve amortisman, enflasyon düzeltmesi (2025-2027 uygulanmıyor), mali tablolar ve dijital denetim, belge arşivi (en uzun yasal saklama süresi), asistan ve uyarılar, mali müşavir paneli ve talepler, Luca/Zirve/Logo/Mikro/ETA aktarımı, e-Defter (XBRL GL taslağı, ön kontrol, berat takvimi), bordro (brütten nete, işveren maliyeti, muhasebe kaydı), yerel geliştirici API'si, deneme verisi ve abonelik iskeleti. Kuşkulu her nokta "muhasebeciye sorulacaklar" listesinde (denk docs/SORULACAKLAR.md). |
+| 2026-12-03 | Kullanıcı onayıyla: gece kodu ana kopyaya eklendi; asistan resmî Anthropic SDK'sıyla Claude'a bağlandı (anahtar koda yazılmaz, işletme sahibinin onayı ve kişisel veri maskeleme kilit olarak kalır); masaüstü programın (Tauri) ilk ekranları başladı: Ana Sayfa, Cari Hesaplar, Belgeler, Kasa ve Banka, Hesap Bakiyeleri, Asistan paneli. Ekranlar iş kurallarını yeniden yazmaz, yerel motordan (yalnız 127.0.0.1, oturum belirteci) okur. |
 | 2026-12-03 | KVKK düzeltmesi: 2024 KVKK 9. madde değişikliğinden sonra yurt dışındaki yapay zekâya sürekli veri aktarımında açık rıza tek başına yetmiyor; standart sözleşme ve Kurum'a bildirim gerekiyor. Satışa çıkmadan KVKK avukatıyla aydınlatma metni, standart sözleşme ve kullanıcı veri işleme sözleşmesi hazırlanacak; o zamana kadar veri gönderimi kapalı. Bulut sunucusu Türkiye'de olacak. |
 | 2026-12-03 | Önerilen sıralar (kullanıcıya sunuldu): belge kanallarında önce e-posta, sonra WhatsApp; yazar kasada önce Z raporu fotoğrafı; bordroda SGK bildirgesi ve teşvikler muhasebeci incelemesinden sonra; API internete kapalı; veritabanı şifrelemesi (SQLCipher) masaüstüyle birlikte; ürün adı ve alan adı TÜRKPATENT sorgusundan sonra. |
 | 2026-12-03 | Stok çıkış günü: program şu an fatura gününde düşüyor; doğrusunun teslim (irsaliye) günü olduğu düşünülüyor, muhasebeci onayıyla değişecek. Asgari kurumlar vergisinde kanunun izin verdiği indirimler ve geçici vergi mahsubunun ayrı işaretle tutulması da düzeltilecek. |
@@ -110,7 +110,7 @@ Bu dosya, demoda ve rehberde verilen her kararın ve eklenen her özelliğin kay
 - Gelir-gider grafiği, KDV özeti
 - Dijital denetim: sıra no atlaması, alış-satış ve KDV oranı kontrolü, tevkifat kontrolü, 7 gün fatura süresi, mükerrer belge
 - Dönem kontrol: dönem kilit durumu
-- Muhasebe: gelir tablosu, bilanço, mizan, yevmiye ve kebir
+- Muhasebe: gelir tablosu, bilanço, hesap bakiyeleri, yevmiye ve kebir
 - Vergi: KDV indirim listesi, tevkifatlı satışlar, Ba-Bs özeti, fatura bilgileri listesi
 - Cari, stok, nakit: yaşlandırma, ürün bazında satış, nakit akış
 - Kontrol: AI onay raporu, belge ve banka istatistikleri, denetim kayıtları
@@ -119,7 +119,7 @@ Bu dosya, demoda ve rehberde verilen her kararın ve eklenen her özelliğin kay
 ### Vergi ve Beyanname
 - KDV, muhtasar ve prim hizmet, Ba-Bs, geçici vergi, yıllık gelir/kurumlar beyan taslakları; son günler resmî tatile göre kayar
 - Asgari kurumlar vergisi karşılaştırması, kanunen kabul edilmeyen giderler, gecikme zammı ve pişmanlık hesabı, enflasyon düzeltmesi şartı
-- e-Defter: dönem kilidi ve dengeli mizan ön kontrolü, berat son günleri; gönderim mali mühürle
+- e-Defter: dönem kilidi ve dengeli hesap bakiyeleri ön kontrolü, berat son günleri; gönderim mali mühürle
 
 ### e-Belgeler
 - Gönderilen / gelen, kontör
@@ -143,7 +143,7 @@ Bu dosya, demoda ve rehberde verilen her kararın ve eklenen her özelliğin kay
 - Asistan yetkileri: otomatik kayıt eşiği, limitli otomatik onay, süre ve mevzuat uyarıları
 - Güvenlik: şifreleme, Türkiye'de sunucu, yedek, geri yükleme testi, güvenlik testi, KVKK, iki adımlı giriş, denetim kayıtları
 - Bağlantılar: entegratör, banka, muhasebe programı, DBS, API anahtarı, MCP, Excel
-- Uygulamalar: Nizam Cep (iOS, Android), web, masaüstü; bağlı cihazlar
+- Uygulamalar: Denk Cep (iOS, Android), web, masaüstü; bağlı cihazlar
 - Abonelik: plan, kontör, yenileme (fiyat sonra)
 
 ### Genel
@@ -178,6 +178,6 @@ Tüm rakamlar ikincil kaynaktan; programa girmeden önce resmî metinle ve bir S
 - Seçilecek özel entegratör (öneri: 3 entegratör fiyat ve teknik karşılaştırması)
 - KVKK yurt dışı aktarım dayanağı (avukat), bulut sağlayıcısı (Türkiye'de)
 - Mali mühür ve e-Defter yazılımı için GİB şartları (araştırma 29)
-- Muhasebeciye sorulacak 17 madde: nizam docs/SORULACAKLAR.md
-- Kalıcı ürün adı ("Nizam" şimdilik; TÜRKPATENT ve alan adı kontrolü bekliyor)
+- Muhasebeciye sorulacak 17 madde: denk docs/SORULACAKLAR.md
+- Ürün adı "Denk" için TÜRKPATENT ve alan adı kontrolü
 - Final inceleme için SMMM ve örnek işlem seti (altyapı ve arayüz bitince); erken danışma kullanıcının tanıdığı muhasebecilerle
